@@ -691,7 +691,7 @@ h2 .num { white-space: nowrap; }
 <div class="else"><b>If not</b><p>If you do not know, keep the default. The following steps check it.</p></div>
 </div>
 <div class="split">
-<div class="s1"><h4>Samba Solar Rack 2.0-E Plus</h4><p>Elevation limit switch: <b>no</b> · Hall tap: <b>yes</b>, if the HallTapBoard is fitted · Frame: <b>G2</b> · Reset sync controller elevation: <b>J23</b> (board from draft 0.12, sync controller BST-KZQ-15A-2).</p></div>
+<div class="s1"><h4>Samba Solar Rack 2.0-E Plus</h4><p>Elevation limit switch: <b>no</b> · Hall tap: <b>yes</b>, if the HallTapBoard is fitted · Frame: <b>G2</b> · Reset sync controller elevation: <b>J23</b> (sync controller BST-KZQ-15A-2).</p></div>
 <div class="s2"><h4>Other rack</h4><p>Limit switches: <b>yes</b> only if your own limit switches at the end of the travel path are connected to the board. Frame: <b>linear</b>. Reset: <b>off</b>, unless your sync controller has a reset input and it is connected.</p></div>
 </div>
 </div>
@@ -718,7 +718,7 @@ h2 .num { white-space: nowrap; }
 <tr><td>24 V</td><td>24 V from the power supply</td><td>Controller power supply off or fuse</td></tr>
 <tr><td>5 V</td><td>5 V for the display</td><td>Voltage converter of the board not delivering</td></tr>
 <tr><td>BATT</td><td>Battery charge lock and sensor supply</td><td>Charge lock implausible (see manual for assembly and operation, Chapter 7)</td></tr>
-<tr><td>0x72</td><td>Chip of the reset contacts (terminal J23)</td><td>grey if no reset at J23 is selected; red if it is selected but not responding (board before draft 0.12?)</td></tr>
+<tr><td>0x72</td><td>Chip of the reset contacts (terminal J23)</td><td>grey if no reset at J23 is selected; red if it is selected but not responding (chip faulty, check the board)</td></tr>
 </tbody></table></div>
 </div>
 
@@ -807,7 +807,7 @@ h2 .num { white-space: nowrap; }
 <div class="see"><b>What you see</b><p>“The sync controller of the drives has a reset input. In a moment the device triggers it.” and the TRIGGER RESET button.</p></div>
 <div class="do"><b>What you do</b><p>TRIGGER RESET, watch. With 2 axes and two resets, both run one after the other.</p></div>
 <div class="must"><b>What must happen</b><p>The sync controller fully retracts the drives (on the rack: flat). “Reset checked.”</p></div>
-<div class="else"><b>If not</b><p>“Reset not possible (check connection or chip).”: it did not start within 20 s; check terminal J23 or J5 and the value <a href="#e-w-reset">reset</a>. “Reset aborted”: the cause is in the status bar; then REPEAT.</p></div>
+<div class="else"><b>If not</b><p>“Reset not possible (check connection or chip).”: it did not start within 20 s; check terminal J23 and the value <a href="#e-w-reset">reset</a>. “Reset aborted”: the cause is in the status bar; then REPEAT.</p></div>
 </div>
 <div class="note open"><strong>Assumption</strong><p>The duration of the reset pulse (5 s) and the behaviour of the sync controller afterwards have not yet been measured on the rack.</p></div>
 </div>
@@ -1012,6 +1012,7 @@ h2 .num { white-space: nowrap; }
 <tr><td>only while drives are stopped</td><td>The change is rejected while a drive is moving. Wait a moment or wait for PARK FLAT to finish, then try again.</td></tr>
 <tr><td>on the display immediately; remotely only after confirmation</td><td>If the value comes from the browser or ioBroker, the display shows a confirmation prompt with the old and new value. Only APPLY makes it valid. Proposals do not survive a restart.</td></tr>
 </tbody></table></div>
+<div class="note info"><strong>The browser can also take you step by step</strong><p>In the web interface, the settings wizard guides you through all values of your system, one after the other, with picture, explanation and recommendation (<a href="#e-assistent">Chapter 8</a>).</p></div>
 <p>Not every value appears on every installation: azimuth values only with 2 axes; travel times, frame, Hall tap, preset angles, orientation and cloudiness only with 1 axis; wind direction values only with an anemometer with direction. The tags show this.</p>
 
 <h3 id="e-w-sicherheit">SAFETY</h3>
@@ -1042,7 +1043,7 @@ h2 .num { white-space: nowrap; }
 <div class="val" id="e-w-hall"><h4>Hall tap present <span class="ax ax1">1 axis</span> <code>elevHall</code></h4><div class="meta"><span>Default: <b>no</b></span><span>Allowed: <b>yes / no</b></span><span>Applies: <b>only while drives are stopped</b></span></div><p>Yes: the HallTapBoard passes the pulses of the drive to the circuit board (input J22). The device then measures the tilt instead of estimating it, and detects whether the drive is really moving. With two axes it stays off.</p><div class="rec"><div class="rk"><b>Samba Solar Rack</b><b>yes</b> if the HallTapBoard is fitted at the sync controller, otherwise no.</div><div class="ot"><b>Other rack</b>Yes only if a drive with a Hall sensor is connected to J22 via a HallTapBoard.</div></div></div>
 <div class="val" id="e-w-hall-inv"><h4>Invert Hall count direction <span class="ax ax1">1 axis</span> <code>elevHallInvert</code></h4><div class="meta"><span>Default: <b>no</b></span><span>Allowed: <b>yes / no</b></span><span>Applies: <b>only while drives are stopped</b></span></div><p>Reverses the counting direction if channels A and B are connected the other way round.</p><div class="rec"><div class="rk"><b>Samba Solar Rack</b>no; only change it if calibration reports “HALL COUNTS BACKWARDS”.</div><div class="ot"><b>Other rack</b>Likewise.</div></div></div>
 <div class="val" id="e-w-hall-st"><h4>Hall steps per stroke <span class="ax ax1">1 axis</span> <code>elevHallSteps</code></h4><div class="meta"><span>Default: <b>0 = not calibrated</b></span><span>Allowed: <b>0 or 1000 to 2000000</b></span><span>Applies: <b>only while drives are stopped</b></span></div><p>How many Hall steps the drive counts over the full travel. Entered by calibration (mean of UP and DOWN).</p><div class="rec"><div class="rk"><b>Samba Solar Rack</b>Let calibration determine it.</div><div class="ot"><b>Other rack</b>Let calibration determine it; enter by hand only if the value is known.</div></div></div>
-<div class="val" id="e-w-reset"><h4>Reset sync controller elevation <span class="ax axb">both</span> <code>syncResetElevation</code></h4><div class="meta"><span>Default: <b>off</b></span><span>Allowed: <b>off · J23 · J5 (J5 only with 1 axis)</b></span><span>Applies: <b>only while drives are stopped</b></span></div><p>Whether and where the reset input (RST) of a sync controller is connected. Some sync controllers lock after a power failure during a move until RST is briefly connected to COM; they then fully retract the drives.</p><div class="rec"><div class="rk"><b>Samba Solar Rack</b><b>J23</b> (BST-KZQ-15A-2 sync controller, circuit board from draft 0.12).</div><div class="ot"><b>Other rack</b><b>off</b> if your controller has no reset input or it is not connected. J5 only with one axis, because the EAST contact is then free.</div></div></div>
+<div class="val" id="e-w-reset"><h4>Reset sync controller elevation <span class="ax axb">both</span> <code>syncResetElevation</code></h4><div class="meta"><span>Default: <b>off</b></span><span>Allowed: <b>off · J23</b></span><span>Applies: <b>only while drives are stopped</b></span></div><p>Whether and where the reset input (RST) of a sync controller is connected. Some sync controllers lock after a power failure during a move until RST is briefly connected to COM; they then fully retract the drives.</p><div class="rec"><div class="rk"><b>Samba Solar Rack</b><b>J23</b> (BST-KZQ-15A-2 sync controller).</div><div class="ot"><b>Other rack</b><b>off</b> if your controller has no reset input or it is not connected.</div></div></div>
 <div class="val" id="e-w-reset-az"><h4>Reset sync controller azimuth <span class="ax ax2">2 axes</span> <code>syncResetAzimuth</code></h4><div class="meta"><span>Default: <b>off</b></span><span>Allowed: <b>off · J23</b></span><span>Applies: <b>only while drives are stopped</b></span></div><p>As above, for the rotation (terminal J23, pins 3–4).</p><div class="rec"><div class="rk"><b>Samba Solar Rack</b>–</div><div class="ot"><b>Other rack</b>As above.</div></div></div>
 <div class="val" id="e-w-standort"><h4>Location: latitude (north positive) / longitude (east positive) <span class="ax axb">both</span> <code>siteLatitude, siteLongitude</code></h4><div class="meta"><span>Default: <b>0 / 0 = not entered</b></span><span>Allowed: <b>latitude −90 to 90, longitude −180 to 180 degrees</b></span><span>Applies: <b>immediately</b></span></div><p>Where the rack stands. Needed for sunrise and sunset. Easiest via the map (Chapter 6.2).</p><div class="rec"><div class="rk"><b>Samba Solar Rack</b>Enter your location.</div><div class="ot"><b>Other rack</b>Enter your location.</div></div></div>
 <div class="val" id="e-w-ausrichtung"><h4>Rack orientation (south 0, west positive) <span class="ax ax1">1 axis</span> <code>rackAzimuth</code></h4><div class="meta"><span>Default: <b>0°</b></span><span>Allowed: <b>−90 to 90 degrees, whole degrees</b></span><span>Applies: <b>immediately</b></span></div><p>Where the panels face (Chapter 6.3).</p><div class="rec"><div class="rk"><b>Samba Solar Rack</b>Measure it with a compass on the installed rack.</div><div class="ot"><b>Other rack</b>Likewise.</div></div></div>
@@ -1083,7 +1084,7 @@ h2 .num { white-space: nowrap; }
 <section id="e-web">
 <h2><span class="num">8</span>Web interface: settings from a distance</h2>
 <p class="lead">When Wi-Fi is connected, you can view, operate and set up the installation in the browser of a phone or PC. The page looks like the display. The display remains the main device, though: everything available remotely is also available on the display, and some things are only available there.</p>
-<div class="note open"><strong>Testing status</strong><p>Viewing and updating over the network have been tried out on the test board (in simulation, without circuit board). Operating and setting remotely have not yet been tried out there; location map, sun and test report are new in 0.7.0 and only checked on the PC.</p></div>
+<div class="note open"><strong>Testing status</strong><p>Viewing and updating over the network have been tried out on the test board (in simulation, without circuit board). Operating and setting remotely have not yet been tried out there; location map, sun and test report are new in 0.7.0 and only checked on the PC; the same applies to the settings wizard.</p></div>
 <h3>Opening and logging in</h3>
 <ol class="steps">
 <li><strong>Open the address</strong>In the same Wi-Fi, type the address from the NETWORK screen into the browser, or <code>http://samba-solar-track.local</code>. <em>Result:</em> the overview appears; without logging in, “VIEW ONLY” is shown at the top.</li>
@@ -1109,6 +1110,7 @@ h2 .num { white-space: nowrap; }
 <tr><td>SETUP</td><td>Upload firmware or install it from the internet; end simulation</td><td>with token; not during storm and not while a drive is moving</td></tr>
 <tr><td>SETTINGS</td><td>all values from <a href="#e-werte">Chapter 7</a></td><td>Control and commissioning immediately or at standstill; safety values, direction of the flat position and wind speed data only after confirmation on the display</td></tr>
 <tr><td>SETTINGS</td><td>RESET SYNC CONTROLLER</td><td>with confirmation prompt in the browser</td></tr>
+<tr><td>SETTINGS</td><td>SETTINGS WIZARD: all values step by step</td><td>saved only at the end or on leaving; after that as above</td></tr>
 </tbody></table></div>
 <h4>Location and orientation in the browser</h4>
 <p>In the browser there is a street map (Leaflet with maps from OpenStreetMap) and a place search (Nominatim). Your browser loads the map images from the internet, not the device; without internet, the number fields still work.</p>
@@ -1121,6 +1123,25 @@ h2 .num { white-space: nowrap; }
 <figure><div class="frame"><img src="../img/web_en/sonne_eine_achse.png" alt="Web interface with sun, one axis" width="2560" height="2800"></div><figcaption><b>Fig. 82</b> – <span class="ax ax1">1 axis</span> Below the overview, the SUN section with the sun's daily arc.</figcaption></figure>
 <figure><div class="frame"><img src="../img/web_en/setup_offen.png" alt="Web interface, setup program open" width="2560" height="2800"></div><figcaption><b>Fig. 83</b> – As long as the setup program is missing: violet bar “CONTINUE AT THE DISPLAY”.</figcaption></figure>
 </div>
+<h3 id="e-assistent">The settings wizard</h3>
+<p>The wizard goes through all values of your system one by one, in eight chapters: Drives, Tilt on command, Anemometer, Storm protection, Sun sensor, Location, Tracking, Night and clouds. For each value it shows a picture, the value on the device, the default, the limits and when the value applies. Below that it explains what it is about, how you find your best value and what we recommend. Where it helps, it shows the current measured value: wind, brightness, deviation of the sun or the four inputs of the sun sensor. Values your system does not have are left out.</p>
+<ol class="steps">
+<li><strong>SETTINGS → START WIZARD</strong><em>Result:</em> The start page of the wizard appears with the list of chapters.</li>
+<li><strong>ALL VALUES IN ORDER</strong>or tap a chapter. With NEXT and BACK you go step by step; with the chapter list and the bar at the top you jump directly. <em>Result:</em> A value with picture, input and help.</li>
+<li><strong>Set the value</strong>With − and +, the slider, by typing or by tapping a choice. DEFAULT sets the default value, UNDO the value the device has. <em>Result:</em> The value is marked yellow as “changed”; the device does not have it yet.</li>
+<li><strong>Summary → SAVE</strong><em>Result:</em> A list shows for each value what the device did: applied, confirm at the display, or rejected with a reason. DONE closes the wizard.</li>
+</ol>
+<p>With EXIT you can stop at any time. If you have changed something, the wizard asks: SAVE AND EXIT, DISCARD AND EXIT or CONTINUE EDITING. Without logging in you can view everything but not save. Safety values, the direction of the flat position and the wind speed data are confirmed on the display after saving, as with every remote change. Values marked “only while drives are stopped” are rejected by the device while a drive is moving; then save again later.</p>
+<div class="phones">
+<figure><div class="frame"><img src="../img/web_en/assistent_start.png" alt="Start page of the settings wizard" width="780" height="3000"></div><figcaption><b>Fig. 83a</b> – Start page: how the wizard works, below it the chapters with the number of values.</figcaption></figure>
+<figure><div class="frame"><img src="../img/web_en/assistent_wert.png" alt="A value in the settings wizard on the phone" width="780" height="3500"></div><figcaption><b>Fig. 83b</b> – A value on the phone: the storm threshold on the Beaufort scale, input, status on the device and help.</figcaption></figure>
+</div>
+<div class="shots">
+<figure><div class="frame"><img src="../img/web_en/assistent_breit.png" alt="Settings wizard on the PC" width="2560" height="2600"></div><figcaption><b>Fig. 83c</b> – On the PC the chapters on the left, picture, input and help on the right.</figcaption></figure>
+<figure><div class="frame"><img src="../img/web_en/assistent_sensor.png" alt="Assignment of the sun sensor in the settings wizard" width="2560" height="2600"></div><figcaption><b>Fig. 83d</b> – Sun sensor: the four sides, the current brightness per input and the marked terminal on the board.</figcaption></figure>
+</div>
+<div class="note warn"><strong>Pictures are schematic diagrams</strong><p>The pictures in the wizard show what it is about; they are not to scale and do not show exactly your rack, your drive or your anemometer. The manufacturers’ instructions and the assembly manual of your rack are authoritative.</p></div>
+
 <h3 id="e-nur-display">What only works on the display, and why</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>Only on the display</th><th>Why</th></tr></thead>
@@ -1152,7 +1173,7 @@ h2 .num { white-space: nowrap; }
 <tr><td>Step 3: field 0x70 red</td><td>Circuit board not plugged on properly, chip faulty.</td><td>Supply off, check the circuit board on the socket header J8. Without 0x70 nothing moves.</td></tr>
 <tr><td>Step 3: 24 V or 5 V red</td><td>Controller power supply off, fuse, converter.</td><td>Check power supply and fuse (wiring manual, German only).</td></tr>
 <tr><td>Step 3: BATT red</td><td>Charge lock implausible.</td><td>Assembly and Operation Manual, Chapter 7.</td></tr>
-<tr><td>Step 3: 0x72 red</td><td>Reset at J23 selected, chip does not respond (circuit board before draft 0.12?).</td><td>In step 2, set reset to “off” or check the circuit board.</td></tr>
+<tr><td>Step 3: 0x72 red</td><td>Reset at J23 selected, chip does not respond (chip faulty).</td><td>Check the RearCircuitBoard_10 board (chip U24 and its solder joints); until then, set reset to “off” in step 2.</td></tr>
 <tr><td>“The wind wheel has not been turned yet.”</td><td>Reading rose by less than 2 km/h, or the anemometer does not respond.</td><td>Turn it harder. If it does not respond: RS485 line (A/B swapped?), supply, <a href="#e-w-wind">address and baud rate</a>.</td></tr>
 <tr><td>Wind direction does not show north</td><td>Sensor mounted twisted or wrong values.</td><td>Align the sensor's north mark, check the wind direction values, REPEAT.</td></tr>
 <tr><td>With FLATTER the rack became steeper</td><td>Direction of the flat position the other way round.</td><td>Tap NO: the device switches it. REPEAT.</td></tr>
@@ -1248,7 +1269,7 @@ h2 .num { white-space: nowrap; }
 <tr><td><a href="#e-w-hall">Hall tap present</a></td><td>1</td><td>no</td><td>yes / no</td><td>standstill</td><td class="rk">yes with HallTapBoard</td></tr>
 <tr><td><a href="#e-w-hall-inv">Invert Hall count direction</a></td><td>1</td><td>no</td><td>yes / no</td><td>standstill</td><td class="rk">no</td></tr>
 <tr><td><a href="#e-w-hall-st">Hall steps per stroke</a></td><td>1</td><td>0 = not calibrated</td><td>0 or 1000 to 2000000</td><td>standstill</td><td class="rk">calibrate</td></tr>
-<tr><td><a href="#e-w-reset">Reset sync controller elevation</a></td><td>1+2</td><td>off</td><td>off · J23 · J5 (J5 only with 1 axis)</td><td>standstill</td><td class="rk">J23</td></tr>
+<tr><td><a href="#e-w-reset">Reset sync controller elevation</a></td><td>1+2</td><td>off</td><td>off · J23</td><td>standstill</td><td class="rk">J23</td></tr>
 <tr><td><a href="#e-w-reset-az">Reset sync controller azimuth</a></td><td>2</td><td>off</td><td>off · J23</td><td>standstill</td><td class="rk">–</td></tr>
 <tr><td><a href="#e-w-standort">Location: latitude (north positive) / longitude (east positive)</a></td><td>1+2</td><td>0 / 0 = not entered</td><td>latitude −90 to 90, longitude −180 to 180 degrees</td><td>immediately</td><td class="rk">your location</td></tr>
 <tr><td><a href="#e-w-ausrichtung">Rack orientation (south 0, west positive)</a></td><td>1</td><td>0°</td><td>−90 to 90 degrees, whole degrees</td><td>immediately</td><td class="rk">measure</td></tr>
@@ -1339,6 +1360,9 @@ h2 .num { white-space: nowrap; }
 <div class="table-wrap"><table>
 <thead><tr><th>Edition</th><th>Date</th><th>Change</th></tr></thead>
 <tbody>
+<tr><td>0.8.2</td><td>11/2026</td><td>Reset sync controller elevation: only OFF or J23, the reset via J5 is dropped. If 0x72 is red in step 3, the chip is faulty: check the board.</td></tr>
+<tr><td>0.8.1</td><td>11/2026</td><td>Settings wizard: picture of the assembled board with the terminal marked exactly, new Fig. 83d.</td></tr>
+<tr><td>0.8.0</td><td>11/2026</td><td>Settings wizard in the web interface: all values step by step with picture, explanation, recommendation and current measured value, saving at the end (Chapter 8, Fig. 83a to 83d); reference to it in Chapter 7.</td></tr>
 <tr><td>0.7.6</td><td>11/2026</td><td>Test report: in the web interface VIEW as a designed sheet (light or dark) and SAVE AS PDF, next to it TEXT; picture of the FIRMWARE page with 0.7.6.</td></tr>
 <tr><td>0.7.0</td><td>11/2026</td><td>First edition for firmware 0.7.0: setup on the display, setup program for one and two axes, location, orientation, sun and night, all adjustable values with recommendations for the Samba Solar Rack and other racks, web interface, troubleshooting. Firmware only tested on the PC.</td></tr>
 </tbody></table></div>

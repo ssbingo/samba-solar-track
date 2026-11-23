@@ -691,7 +691,7 @@ h2 .num { white-space: nowrap; }
 <div class="else"><b>Zo niet</b><p>Weet je het niet, laat dan de fabrieksinstelling staan. De volgende stappen controleren het na.</p></div>
 </div>
 <div class="split">
-<div class="s1"><h4>Samba-Solar-Rack 2.0-E Plus</h4><p>Eindschakelaar elevatie: <b>nee</b> · Hall-aftakking: <b>ja</b>, als het HallTapBoard ingebouwd is · Onderstel: <b>G2</b> · Reset synchroonbesturing elevatie: <b>J23</b> (printplaat vanaf ontwerp 0.12, synchroonbesturing BST-KZQ-15A-2).</p></div>
+<div class="s1"><h4>Samba-Solar-Rack 2.0-E Plus</h4><p>Eindschakelaar elevatie: <b>nee</b> · Hall-aftakking: <b>ja</b>, als het HallTapBoard ingebouwd is · Onderstel: <b>G2</b> · Reset synchroonbesturing elevatie: <b>J23</b> (synchroonbesturing BST-KZQ-15A-2).</p></div>
 <div class="s2"><h4>Ander rack</h4><p>Eindschakelaars: <b>ja</b> alleen als er eigen eindschakelaars aan het einde van de rijweg op de printplaat aangesloten zijn. Onderstel: <b>lineair</b>. Reset: <b>uit</b>, tenzij je synchroonbesturing een reset-ingang heeft en die aangesloten is.</p></div>
 </div>
 </div>
@@ -718,7 +718,7 @@ h2 .num { white-space: nowrap; }
 <tr><td>24 V</td><td>24 V van de voeding</td><td>voeding van de besturing uit of zekering</td></tr>
 <tr><td>5 V</td><td>5 V voor het display</td><td>spanningsomvormer van de printplaat levert niet</td></tr>
 <tr><td>ACCU</td><td>Laadblokkering van de accu en voeding van de sensor</td><td>laadblokkering onlogisch (zie handleiding voor opbouw en bediening, hoofdstuk 7)</td></tr>
-<tr><td>0x72</td><td>Chip van de resetcontacten (klem J23)</td><td>grijs als er geen reset op J23 gekozen is; rood als hij gekozen is maar niet antwoordt (printplaat van voor ontwerp 0.12?)</td></tr>
+<tr><td>0x72</td><td>Chip van de resetcontacten (klem J23)</td><td>grijs als er geen reset op J23 gekozen is; rood als hij gekozen is maar niet antwoordt (chip defect, printplaat controleren)</td></tr>
 </tbody></table></div>
 </div>
 
@@ -807,7 +807,7 @@ h2 .num { white-space: nowrap; }
 <div class="see"><b>Wat je ziet</b><p>„De synchroonbesturing van de aandrijvingen heeft een reset-ingang. Zo meteen activeert het apparaat die.” en de knop RESET ACTIVEREN.</p></div>
 <div class="do"><b>Wat je doet</b><p>RESET ACTIVEREN, toekijken. Bij 2 assen met twee resets lopen beide na elkaar.</p></div>
 <div class="must"><b>Wat er moet gebeuren</b><p>De synchroonbesturing trekt de aandrijvingen helemaal in (bij het rack: plat). „Reset gecontroleerd.”</p></div>
-<div class="else"><b>Zo niet</b><p>„Reset niet mogelijk (aansluiting of chip controleren)”: hij is niet binnen 20 s begonnen; klem J23 of J5 en waarde <a href="#e-w-reset">reset</a> controleren. „Reset afgebroken”: de oorzaak staat in de statusbalk; daarna HERHALEN.</p></div>
+<div class="else"><b>Zo niet</b><p>„Reset niet mogelijk (aansluiting of chip controleren)”: hij is niet binnen 20 s begonnen; klem J23 en waarde <a href="#e-w-reset">reset</a> controleren. „Reset afgebroken”: de oorzaak staat in de statusbalk; daarna HERHALEN.</p></div>
 </div>
 <div class="note open"><strong>Aanname</strong><p>De duur van de resetpuls (5 s) en het gedrag van de synchroonbesturing daarna zijn aan het rack nog niet gemeten.</p></div>
 </div>
@@ -1012,6 +1012,7 @@ h2 .num { white-space: nowrap; }
 <tr><td>alleen bij stilstaande aandrijvingen</td><td>De wijziging wordt geweigerd zolang een aandrijving loopt. Even wachten of PLAT PARKEREN afwachten, dan nog een keer.</td></tr>
 <tr><td>op het display direct; op afstand pas na bevestiging</td><td>Komt de waarde uit de browser of ioBroker, dan toont het display een vraag met oude en nieuwe waarde. Pas OVERNEMEN maakt ze geldig. Voorstellen blijven na een herstart niet bewaard.</td></tr>
 </tbody></table></div>
+<div class="note info"><strong>In de browser gaat het ook stap voor stap</strong><p>In de webinterface leidt de instelassistent je door alle waarden van je installatie, de een na de ander, met afbeelding, uitleg en advies (<a href="#e-assistent">hoofdstuk 8</a>).</p></div>
 <p>Niet elke waarde verschijnt bij elke installatie: waarden voor de azimut alleen bij 2 assen; looptijden, onderstel, Hall-aftakking, voorkeurshoeken, richting en bewolking alleen bij 1 as; waarden van de windrichting alleen bij de windmeter met richting. De labels tonen dat.</p>
 
 <h3 id="e-w-sicherheit">VEILIGHEID</h3>
@@ -1042,7 +1043,7 @@ h2 .num { white-space: nowrap; }
 <div class="val" id="e-w-hall"><h4>Hall-aftakking aanwezig <span class="ax ax1">1 as</span> <code>elevHall</code></h4><div class="meta"><span>Standaardwaarde: <b>nee</b></span><span>Toegestaan: <b>ja / nee</b></span><span>Geldt: <b>alleen bij stilstaande aandrijvingen</b></span></div><p>Ja: het HallTapBoard geeft de pulsen van de aandrijving door aan de printplaat (ingang J22). Dan meet het apparaat de helling in plaats van ze te schatten, en herkent het of de aandrijving echt loopt. Bij twee assen blijft deze waarde uit.</p><div class="rec"><div class="rk"><b>Samba-Solar-Rack</b><b>ja</b>, als het HallTapBoard aan de synchroonbesturing is ingebouwd, anders nee.</div><div class="ot"><b>Ander rack</b>Alleen ja als een aandrijving met Hall-sensor via een HallTapBoard op J22 is aangesloten.</div></div></div>
 <div class="val" id="e-w-hall-inv"><h4>Hall-telrichting omkeren <span class="ax ax1">1 as</span> <code>elevHallInvert</code></h4><div class="meta"><span>Standaardwaarde: <b>nee</b></span><span>Toegestaan: <b>ja / nee</b></span><span>Geldt: <b>alleen bij stilstaande aandrijvingen</b></span></div><p>Draait de telrichting om als de kanalen A en B andersom zijn aangesloten.</p><div class="rec"><div class="rk"><b>Samba-Solar-Rack</b>nee; alleen omzetten als het inmeten „HALL TELT ACHTERUIT“ meldt.</div><div class="ot"><b>Ander rack</b>Idem.</div></div></div>
 <div class="val" id="e-w-hall-st"><h4>Hall-stappen per slag <span class="ax ax1">1 as</span> <code>elevHallSteps</code></h4><div class="meta"><span>Standaardwaarde: <b>0 = niet ingemeten</b></span><span>Toegestaan: <b>0 of 1000 tot 2000000</b></span><span>Geldt: <b>alleen bij stilstaande aandrijvingen</b></span></div><p>Hoeveel Hall-stappen de aandrijving over de hele weg telt. Het inmeten vult dit in (gemiddelde van OMHOOG en OMLAAG).</p><div class="rec"><div class="rk"><b>Samba-Solar-Rack</b>Laten inmeten.</div><div class="ot"><b>Ander rack</b>Laten inmeten; met de hand alleen als de waarde bekend is.</div></div></div>
-<div class="val" id="e-w-reset"><h4>Reset synchroonbesturing elevatie <span class="ax axb">beide</span> <code>syncResetElevation</code></h4><div class="meta"><span>Standaardwaarde: <b>uit</b></span><span>Toegestaan: <b>uit · J23 · J5 (J5 alleen bij 1 as)</b></span><span>Geldt: <b>alleen bij stilstaande aandrijvingen</b></span></div><p>Of en waar de reset-ingang (RST) van een synchroonbesturing is aangesloten. Sommige synchroonbesturingen blokkeren na een stroomuitval tijdens een rit, totdat RST kort met COM wordt verbonden; daarna trekken ze de aandrijvingen helemaal in.</p><div class="rec"><div class="rk"><b>Samba-Solar-Rack</b><b>J23</b> (synchroonbesturing BST-KZQ-15A-2, printplaat vanaf ontwerp 0.12).</div><div class="ot"><b>Ander rack</b><b>uit</b>, als je besturing geen reset-ingang heeft of die niet is aangesloten. J5 alleen bij één as, omdat dan het contact OOST vrij is.</div></div></div>
+<div class="val" id="e-w-reset"><h4>Reset synchroonbesturing elevatie <span class="ax axb">beide</span> <code>syncResetElevation</code></h4><div class="meta"><span>Standaardwaarde: <b>uit</b></span><span>Toegestaan: <b>uit · J23</b></span><span>Geldt: <b>alleen bij stilstaande aandrijvingen</b></span></div><p>Of en waar de reset-ingang (RST) van een synchroonbesturing is aangesloten. Sommige synchroonbesturingen blokkeren na een stroomuitval tijdens een rit, totdat RST kort met COM wordt verbonden; daarna trekken ze de aandrijvingen helemaal in.</p><div class="rec"><div class="rk"><b>Samba-Solar-Rack</b><b>J23</b> (synchroonbesturing BST-KZQ-15A-2).</div><div class="ot"><b>Ander rack</b><b>uit</b>, als je besturing geen reset-ingang heeft of die niet is aangesloten.</div></div></div>
 <div class="val" id="e-w-reset-az"><h4>Reset synchroonbesturing azimut <span class="ax ax2">2 assen</span> <code>syncResetAzimuth</code></h4><div class="meta"><span>Standaardwaarde: <b>uit</b></span><span>Toegestaan: <b>uit · J23</b></span><span>Geldt: <b>alleen bij stilstaande aandrijvingen</b></span></div><p>Zoals hierboven, voor de draaiing (klem J23, pool 3–4).</p><div class="rec"><div class="rk"><b>Samba-Solar-Rack</b>–</div><div class="ot"><b>Ander rack</b>Zoals hierboven.</div></div></div>
 <div class="val" id="e-w-standort"><h4>Locatie: breedte (noord positief) / lengte (oost positief) <span class="ax axb">beide</span> <code>siteLatitude, siteLongitude</code></h4><div class="meta"><span>Standaardwaarde: <b>0 / 0 = niet ingevoerd</b></span><span>Toegestaan: <b>breedte −90 tot 90, lengte −180 tot 180 graden</b></span><span>Geldt: <b>direct</b></span></div><p>Waar het rack staat. Nodig voor zonsopgang en -ondergang. Het makkelijkst via de kaart (hoofdstuk 6.2).</p><div class="rec"><div class="rk"><b>Samba-Solar-Rack</b>Je eigen plaats invoeren.</div><div class="ot"><b>Ander rack</b>Je eigen plaats invoeren.</div></div></div>
 <div class="val" id="e-w-ausrichtung"><h4>Richting van het rack (zuid 0, west positief) <span class="ax ax1">1 as</span> <code>rackAzimuth</code></h4><div class="meta"><span>Standaardwaarde: <b>0°</b></span><span>Toegestaan: <b>−90 tot 90 graden, hele graden</b></span><span>Geldt: <b>direct</b></span></div><p>Waar de panelen naartoe kijken (hoofdstuk 6.3).</p><div class="rec"><div class="rk"><b>Samba-Solar-Rack</b>Met het kompas aan het opgestelde rack meten.</div><div class="ot"><b>Ander rack</b>Idem.</div></div></div>
@@ -1083,7 +1084,7 @@ h2 .num { white-space: nowrap; }
 <section id="e-web">
 <h2><span class="num">8</span>Webinterface: instellen op afstand</h2>
 <p class="lead">Is de wifi verbonden, dan kun je de installatie in de browser van telefoon of pc bekijken, bedienen en instellen. De pagina ziet eruit als het display. Het display blijft wel het hoofdapparaat: alles wat er op afstand is, is er ook op het display, en sommige dingen zijn er alleen daar.</p>
-<div class="note open"><strong>Stand van het testen</strong><p>Bekijken en update via het netwerk zijn op het testboard uitgeprobeerd (in de simulatie, zonder printplaat). Bedienen en instellen op afstand zijn daar nog niet uitgeprobeerd; locatiekaart, zon en testrapport zijn nieuw in 0.7.0 en alleen op de pc gecontroleerd.</p></div>
+<div class="note open"><strong>Stand van het testen</strong><p>Bekijken en update via het netwerk zijn op het testboard uitgeprobeerd (in de simulatie, zonder printplaat). Bedienen en instellen op afstand zijn daar nog niet uitgeprobeerd; locatiekaart, zon en testrapport zijn nieuw in 0.7.0 en alleen op de pc gecontroleerd; dat geldt ook voor de instelassistent.</p></div>
 <h3>Openen en aanmelden</h3>
 <ol class="steps">
 <li><strong>Adres openen</strong>Tik in hetzelfde wifi-netwerk het adres van het scherm NETWERK in de browser in, of <code>http://samba-solar-track.local</code>. <em>Resultaat:</em> het overzicht verschijnt; zonder aanmelding staat bovenaan „ALLEEN WEERGAVE“.</li>
@@ -1109,6 +1110,7 @@ h2 .num { white-space: nowrap; }
 <tr><td>INSTELLEN</td><td>Firmware installeren of uit het internet installeren; simulatie beëindigen</td><td>met token; niet bij storm en niet zolang een aandrijving loopt</td></tr>
 <tr><td>WAARDEN</td><td>alle waarden uit <a href="#e-werte">hoofdstuk 7</a></td><td>Regeling en ingebruikname direct of bij stilstand; veiligheidswaarden, richting van de vlakke stand en gegevens van de windsnelheid pas na bevestiging op het display</td></tr>
 <tr><td>WAARDEN</td><td>SYNCHROONBESTURING RESETTEN</td><td>met bevestigingsvraag in de browser</td></tr>
+<tr><td>WAARDEN</td><td>INSTELASSISTENT: alle waarden stap voor stap</td><td>pas aan het eind of bij het verlaten opgeslagen; daarna zoals hierboven</td></tr>
 </tbody></table></div>
 <h4>Locatie en richting in de browser</h4>
 <p>In de browser is er een stratenkaart (Leaflet met kaarten van OpenStreetMap) en een plaatszoekfunctie (Nominatim). De kaartbeelden laadt je browser uit het internet, niet het apparaat; zonder internet werken de getalvelden toch.</p>
@@ -1121,6 +1123,25 @@ h2 .num { white-space: nowrap; }
 <figure><div class="frame"><img src="../img/web_nl/sonne_eine_achse.png" alt="Webinterface met zon, één as" width="2560" height="2800"></div><figcaption><b>Afb. 82</b> – <span class="ax ax1">1 as</span> Onder het overzicht het gedeelte ZON met de dagboog.</figcaption></figure>
 <figure><div class="frame"><img src="../img/web_nl/setup_offen.png" alt="Webinterface, setupprogramma open" width="2560" height="2800"></div><figcaption><b>Afb. 83</b> – Zolang het setupprogramma ontbreekt: paarse balk „OP HET DISPLAY VERDERGAAN“.</figcaption></figure>
 </div>
+<h3 id="e-assistent">De instelassistent</h3>
+<p>De assistent loopt alle waarden van je installatie een voor een door, in acht hoofdstukken: Aandrijvingen, Helling op bevel, Windmeter, Stormbeveiliging, Zonnesensor, Locatie, Zonvolging, Nacht en wolken. Bij elke waarde toont hij een afbeelding, de waarde in het apparaat, de standaardwaarde, de grenzen en wanneer de waarde geldt. Daaronder staat waar het om gaat, hoe je je beste waarde vindt en wat we aanraden. Waar het helpt, toont hij de actuele meetwaarde: wind, helderheid, afwijking van de zon of de vier ingangen van de zonnesensor. Waarden die je installatie niet heeft, laat hij weg.</p>
+<ol class="steps">
+<li><strong>WAARDEN → ASSISTENT STARTEN</strong><em>Resultaat:</em> de startpagina van de assistent verschijnt met de lijst van hoofdstukken.</li>
+<li><strong>ALLE WAARDEN OP VOLGORDE</strong>of tik op een hoofdstuk. Met VERDER en TERUG ga je stap voor stap; via de hoofdstukkenlijst en de balk bovenaan spring je direct. <em>Resultaat:</em> een waarde met afbeelding, invoer en hulp.</li>
+<li><strong>Waarde instellen</strong>Met − en +, de schuifregelaar, door intikken of door op een keuze te tikken. FABRIEKSWAARDE zet de standaardwaarde, ONGEDAAN MAKEN de waarde die het apparaat heeft. <em>Resultaat:</em> de waarde is geel gemarkeerd als „gewijzigd”; het apparaat heeft hem nog niet.</li>
+<li><strong>Samenvatting → OPSLAAN</strong><em>Resultaat:</em> een lijst toont per waarde wat het apparaat heeft gedaan: overgenomen, op het display bevestigen, of geweigerd met reden. KLAAR sluit de assistent.</li>
+</ol>
+<p>Met AFSLUITEN stop je op elk moment. Heb je iets gewijzigd, dan vraagt de assistent: OPSLAAN EN AFSLUITEN, VERWERPEN EN AFSLUITEN of VERDER BEWERKEN. Zonder aanmelding kun je alles bekijken, maar niet opslaan. Veiligheidswaarden, de richting van de vlakke stand en de gegevens van de windsnelheid bevestig je na het opslaan op het display, zoals bij elke wijziging op afstand. Waarden „alleen bij stilstaande aandrijvingen” weigert het apparaat zolang een aandrijving loopt; sla dan later nog eens op.</p>
+<div class="phones">
+<figure><div class="frame"><img src="../img/web_nl/assistent_start.png" alt="Startpagina van de instelassistent" width="780" height="3000"></div><figcaption><b>Afb. 83a</b> – Startpagina: hoe de assistent werkt, daaronder de hoofdstukken met het aantal waarden.</figcaption></figure>
+<figure><div class="frame"><img src="../img/web_nl/assistent_wert.png" alt="Een waarde in de instelassistent op de telefoon" width="780" height="3500"></div><figcaption><b>Afb. 83b</b> – Een waarde op de telefoon: de stormdrempel op de schaal van Beaufort, invoer, stand in het apparaat en hulp.</figcaption></figure>
+</div>
+<div class="shots">
+<figure><div class="frame"><img src="../img/web_nl/assistent_breit.png" alt="Instelassistent op de pc" width="2560" height="2600"></div><figcaption><b>Afb. 83c</b> – Op de pc links de hoofdstukken, rechts afbeelding, invoer en hulp.</figcaption></figure>
+<figure><div class="frame"><img src="../img/web_nl/assistent_sensor.png" alt="Toewijzing van de zonnesensor in de instelassistent" width="2560" height="2600"></div><figcaption><b>Afb. 83d</b> – Zonnesensor: de vier kanten, de actuele helderheid per ingang en de gemarkeerde klem op de printplaat.</figcaption></figure>
+</div>
+<div class="note warn"><strong>Afbeeldingen zijn principeschetsen</strong><p>De afbeeldingen in de assistent laten zien waar het om gaat; ze zijn niet op schaal en tonen niet precies jouw rack, jouw aandrijving of jouw windmeter. Bepalend zijn de handleidingen van de fabrikanten en de montagehandleiding van je rack.</p></div>
+
 <h3 id="e-nur-display">Wat alleen op het display kan, en waarom</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>Alleen op het display</th><th>Waarom</th></tr></thead>
@@ -1152,7 +1173,7 @@ h2 .num { white-space: nowrap; }
 <tr><td>Stap 3: veld 0x70 rood</td><td>Printplaat zit niet goed, chip gestoord.</td><td>Voeding uit, printplaat op de female header J8 controleren. Zonder 0x70 loopt er niets.</td></tr>
 <tr><td>Stap 3: 24 V of 5 V rood</td><td>Voeding van de besturing uit, zekering, omvormer.</td><td>Voeding en zekering controleren (bekabelingshandleiding, alleen in het Duits).</td></tr>
 <tr><td>Stap 3: ACCU rood</td><td>Laadblokkering onaannemelijk.</td><td>Handleiding voor opbouw en bediening, hoofdstuk 7.</td></tr>
-<tr><td>Stap 3: 0x72 rood</td><td>Reset op J23 gekozen, chip antwoordt niet (printplaat van vóór ontwerp 0.12?).</td><td>In stap 2 reset op „uit“ zetten of printplaat controleren.</td></tr>
+<tr><td>Stap 3: 0x72 rood</td><td>Reset op J23 gekozen, chip antwoordt niet (chip defect).</td><td>Printplaat RearCircuitBoard_10 controleren (chip U24 en zijn soldeerpunten); tot dan in stap 2 reset op „uit“ zetten.</td></tr>
 <tr><td>„De windmeter is nog niet rondgedraaid.“</td><td>Weergave steeg met minder dan 2 km/h, of de windmeter antwoordt niet.</td><td>Krachtiger draaien. Antwoordt hij niet: RS485-leiding (A/B verwisseld?), voeding, <a href="#e-w-wind">adres en baudrate</a>.</td></tr>
 <tr><td>Windrichting wijst niet naar het noorden</td><td>Sensor verdraaid ingebouwd of verkeerde waarden.</td><td>Noordmarkering van de sensor uitrichten, waarden van de windrichting controleren, HERHALEN.</td></tr>
 <tr><td>Bij VLAKKER werd het rack steiler</td><td>Richting van de vlakke stand andersom.</td><td>NEE tikken: het apparaat zet het om. HERHALEN.</td></tr>
@@ -1248,7 +1269,7 @@ h2 .num { white-space: nowrap; }
 <tr><td><a href="#e-w-hall">Hall-aftakking aanwezig</a></td><td>1</td><td>nee</td><td>ja / nee</td><td>Stilstand</td><td class="rk">ja met HallTapBoard</td></tr>
 <tr><td><a href="#e-w-hall-inv">Hall-telrichting omkeren</a></td><td>1</td><td>nee</td><td>ja / nee</td><td>Stilstand</td><td class="rk">nee</td></tr>
 <tr><td><a href="#e-w-hall-st">Hall-stappen per slag</a></td><td>1</td><td>0 = niet ingemeten</td><td>0 of 1000 tot 2000000</td><td>Stilstand</td><td class="rk">inmeten</td></tr>
-<tr><td><a href="#e-w-reset">Reset synchroonbesturing elevatie</a></td><td>1+2</td><td>uit</td><td>uit · J23 · J5 (J5 alleen bij 1 as)</td><td>Stilstand</td><td class="rk">J23</td></tr>
+<tr><td><a href="#e-w-reset">Reset synchroonbesturing elevatie</a></td><td>1+2</td><td>uit</td><td>uit · J23</td><td>Stilstand</td><td class="rk">J23</td></tr>
 <tr><td><a href="#e-w-reset-az">Reset synchroonbesturing azimut</a></td><td>2</td><td>uit</td><td>uit · J23</td><td>Stilstand</td><td class="rk">–</td></tr>
 <tr><td><a href="#e-w-standort">Locatie: breedte (noord positief) / lengte (oost positief)</a></td><td>1+2</td><td>0 / 0 = niet ingevoerd</td><td>breedte −90 tot 90, lengte −180 tot 180 graden</td><td>meteen</td><td class="rk">je eigen plaats</td></tr>
 <tr><td><a href="#e-w-ausrichtung">Richting van het rack (zuid 0, west positief)</a></td><td>1</td><td>0°</td><td>−90 tot 90 graden, hele graden</td><td>meteen</td><td class="rk">meten</td></tr>
@@ -1339,6 +1360,9 @@ h2 .num { white-space: nowrap; }
 <div class="table-wrap"><table>
 <thead><tr><th>Uitgave</th><th>Datum</th><th>Wijziging</th></tr></thead>
 <tbody>
+<tr><td>0.8.2</td><td>11/2026</td><td>Reset synchroonbesturing elevatie: alleen nog UIT of J23, de reset via J5 vervalt. Is 0x72 in stap 3 rood, dan is de chip defect: printplaat controleren.</td></tr>
+<tr><td>0.8.1</td><td>11/2026</td><td>Instelassistent: afbeelding van de bestukte printplaat met de klem precies gemarkeerd, nieuwe Afb. 83d.</td></tr>
+<tr><td>0.8.0</td><td>11/2026</td><td>Instelassistent in de webinterface: alle waarden stap voor stap met afbeelding, uitleg, advies en actuele meetwaarde, opslaan aan het eind (hoofdstuk 8, afb. 83a tot 83d); verwijzing ernaar in hoofdstuk 7.</td></tr>
 <tr><td>0.7.6</td><td>11/2026</td><td>Testrapport: in de webinterface BEKIJKEN als vormgegeven blad (licht of donker) en OPSLAAN ALS PDF, daarnaast TEKST; afbeelding van de pagina FIRMWARE met 0.7.6.</td></tr>
 <tr><td>0.7.0</td><td>11/2026</td><td>Eerste uitgave bij firmware 0.7.0: instellen op het display, setupprogramma voor één en twee assen, locatie, richting, zon en nacht, alle instelbare waarden met adviezen voor het Samba-Solar-Rack en andere racks, webinterface, fouten zoeken. Firmware alleen op de pc getest.</td></tr>
 </tbody></table></div>

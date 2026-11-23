@@ -691,7 +691,7 @@ h2 .num { white-space: nowrap; }
 <div class="else"><b>Jeśli nie</b><p>Jeśli nie wiesz, zostaw ustawienie domyślne. Kolejne kroki to sprawdzą.</p></div>
 </div>
 <div class="split">
-<div class="s1"><h4>Samba-Solar-Rack 2.0-E Plus</h4><p>Wyłącznik krańcowy elewacji: <b>nie</b> · odczyt Halla: <b>tak</b>, jeśli zamontowany jest HallTapBoard · stelaż: <b>G2</b> · reset sterownika synchr. elewacja: <b>J23</b> (płytka od projektu 0.12, sterownik synchroniczny BST-KZQ-15A-2).</p></div>
+<div class="s1"><h4>Samba-Solar-Rack 2.0-E Plus</h4><p>Wyłącznik krańcowy elewacji: <b>nie</b> · odczyt Halla: <b>tak</b>, jeśli zamontowany jest HallTapBoard · stelaż: <b>G2</b> · reset sterownika synchr. elewacja: <b>J23</b> (sterownik synchroniczny BST-KZQ-15A-2).</p></div>
 <div class="s2"><h4>Inny rack</h4><p>Wyłączniki krańcowe: <b>tak</b> tylko wtedy, gdy własne wyłączniki krańcowe na końcu drogi ruchu są podłączone do płytki. Stelaż: <b>liniowo</b>. Reset: <b>wył.</b>, chyba że twój sterownik synchroniczny ma wejście reset i jest ono podłączone.</p></div>
 </div>
 </div>
@@ -718,7 +718,7 @@ h2 .num { white-space: nowrap; }
 <tr><td>24 V</td><td>24 V z zasilacza</td><td>zasilacz sterownika wyłączony lub bezpiecznik</td></tr>
 <tr><td>5 V</td><td>5 V dla ekranu</td><td>przetwornica napięcia płytki nie dostarcza napięcia</td></tr>
 <tr><td>AKU</td><td>Blokada ładowania akumulatora i zasilanie czujnika</td><td>blokada ładowania niewiarygodna (zob. instrukcja budowy i obsługi, rozdział 7)</td></tr>
-<tr><td>0x72</td><td>Układ styków resetu (zacisk J23)</td><td>szare, jeśli nie wybrano resetu na J23; czerwone, jeśli jest wybrany, ale nie odpowiada (płytka sprzed projektu 0.12?)</td></tr>
+<tr><td>0x72</td><td>Układ styków resetu (zacisk J23)</td><td>szare, jeśli nie wybrano resetu na J23; czerwone, jeśli jest wybrany, ale nie odpowiada (układ uszkodzony, sprawdź płytkę)</td></tr>
 </tbody></table></div>
 </div>
 
@@ -807,7 +807,7 @@ h2 .num { white-space: nowrap; }
 <div class="see"><b>Co widzisz</b><p>„Sterownik synchroniczny napędów ma wejście reset. Za chwilę urządzenie je wyzwoli.” i przycisk WYZWÓL RESET.</p></div>
 <div class="do"><b>Co robisz</b><p>WYZWÓL RESET, patrz. Przy 2 osiach z dwoma resetami oba przebiegają po kolei.</p></div>
 <div class="must"><b>Co musi się stać</b><p>Sterownik synchroniczny całkowicie chowa napędy (w racku: poziomo). „Reset sprawdzony.”</p></div>
-<div class="else"><b>Jeśli nie</b><p>„Reset niemożliwy (sprawdź podłączenie lub układ)”: nie rozpoczął się w ciągu 20 s; sprawdź zacisk J23 lub J5 i wartość <a href="#e-w-reset">reset</a>. „Reset przerwany”: przyczyna jest na pasku stanu; potem POWTÓRZ.</p></div>
+<div class="else"><b>Jeśli nie</b><p>„Reset niemożliwy (sprawdź podłączenie lub układ)”: nie rozpoczął się w ciągu 20 s; sprawdź zacisk J23 i wartość <a href="#e-w-reset">reset</a>. „Reset przerwany”: przyczyna jest na pasku stanu; potem POWTÓRZ.</p></div>
 </div>
 <div class="note open"><strong>Założenie</strong><p>Czas trwania impulsu resetu (5 s) i zachowanie sterownika synchronicznego po nim nie są jeszcze zmierzone na racku.</p></div>
 </div>
@@ -1012,6 +1012,7 @@ h2 .num { white-space: nowrap; }
 <tr><td>tylko przy stojących napędach</td><td>Zmiana jest odrzucana, dopóki jakiś napęd jedzie. Odczekaj chwilę lub poczekaj na koniec PARKUJ POZIOMO, potem spróbuj jeszcze raz.</td></tr>
 <tr><td>na wyświetlaczu od razu; zdalnie dopiero po potwierdzeniu</td><td>Jeśli wartość przychodzi z przeglądarki lub z ioBroker, wyświetlacz pokazuje pytanie ze starą i nową wartością. Dopiero ZASTOSUJ czyni ją ważną. Propozycje nie przetrwają restartu.</td></tr>
 </tbody></table></div>
+<div class="note info"><strong>W przeglądarce też krok po kroku</strong><p>W interfejsie WWW asystent ustawień prowadzi cię przez wszystkie wartości twojej instalacji, jedną po drugiej, z obrazem, objaśnieniem i zaleceniem (<a href="#e-assistent">rozdział 8</a>).</p></div>
 <p>Nie każda instalacja pokazuje wszystkie wartości: wartości azymutu tylko przy 2 osiach; czasy ruchu, stelaż, odczyt Halla, kąty zadane, kierunek i zachmurzenie tylko przy 1 osi; wartości kierunku wiatru tylko przy anemometrze z kierunkiem. Pokazują to oznaczenia.</p>
 
 <h3 id="e-w-sicherheit">BEZPIECZEŃSTWO</h3>
@@ -1042,7 +1043,7 @@ h2 .num { white-space: nowrap; }
 <div class="val" id="e-w-hall"><h4>Odczyt Halla obecny <span class="ax ax1">1 oś</span> <code>elevHall</code></h4><div class="meta"><span>Wartość domyślna: <b>nie</b></span><span>Dozwolone: <b>tak / nie</b></span><span>Obowiązuje: <b>tylko przy stojących napędach</b></span></div><p>Tak: HallTapBoard przekazuje impulsy napędu do płytki (wejście J22). Wtedy urządzenie mierzy nachylenie zamiast je szacować i rozpoznaje, czy napęd naprawdę jedzie. Przy dwóch osiach pozostaje wyłączony.</p><div class="rec"><div class="rk"><b>Samba-Solar-Rack</b><b>tak</b>, jeśli HallTapBoard jest zamontowany przy sterowniku synchronicznym, w przeciwnym razie nie.</div><div class="ot"><b>Inny rack</b>Tak tylko wtedy, gdy napęd z czujnikiem Halla jest podłączony przez HallTapBoard do J22.</div></div></div>
 <div class="val" id="e-w-hall-inv"><h4>Odwróć kierunek liczenia Halla <span class="ax ax1">1 oś</span> <code>elevHallInvert</code></h4><div class="meta"><span>Wartość domyślna: <b>nie</b></span><span>Dozwolone: <b>tak / nie</b></span><span>Obowiązuje: <b>tylko przy stojących napędach</b></span></div><p>Odwraca kierunek liczenia, gdy kanały A i B są podłączone odwrotnie.</p><div class="rec"><div class="rk"><b>Samba-Solar-Rack</b>nie; zmieniaj tylko wtedy, gdy kalibracja zgłasza „HALL LICZY WSTECZ”.</div><div class="ot"><b>Inny rack</b>Tak samo.</div></div></div>
 <div class="val" id="e-w-hall-st"><h4>Impulsy Halla na skok <span class="ax ax1">1 oś</span> <code>elevHallSteps</code></h4><div class="meta"><span>Wartość domyślna: <b>0 = nieskalibrowany</b></span><span>Dozwolone: <b>0 lub 1000 do 2000000</b></span><span>Obowiązuje: <b>tylko przy stojących napędach</b></span></div><p>Ile impulsów Halla napęd liczy na całej drodze. Wpisuje to kalibracja (średnia z W GÓRĘ i W DÓŁ).</p><div class="rec"><div class="rk"><b>Samba-Solar-Rack</b>Wykonaj kalibrację.</div><div class="ot"><b>Inny rack</b>Wykonaj kalibrację; ręcznie tylko wtedy, gdy wartość jest znana.</div></div></div>
-<div class="val" id="e-w-reset"><h4>Reset sterownika synchr. elewacja <span class="ax axb">obie</span> <code>syncResetElevation</code></h4><div class="meta"><span>Wartość domyślna: <b>wył.</b></span><span>Dozwolone: <b>wył. · J23 · J5 (J5 tylko przy 1 osi)</b></span><span>Obowiązuje: <b>tylko przy stojących napędach</b></span></div><p>Czy i gdzie podłączone jest wejście resetu (RST) sterownika synchronicznego. Niektóre sterowniki synchroniczne blokują się po zaniku prądu w trakcie ruchu, dopóki RST nie zostanie na krótko połączone z COM; wtedy całkowicie wsuwają napędy.</p><div class="rec"><div class="rk"><b>Samba-Solar-Rack</b><b>J23</b> (sterownik synchroniczny BST-KZQ-15A-2, płytka od projektu 0.12).</div><div class="ot"><b>Inny rack</b><b>wył.</b>, jeśli twój sterownik nie ma wejścia resetu lub nie jest ono podłączone. J5 tylko przy jednej osi, bo wtedy styk WSCHÓD jest wolny.</div></div></div>
+<div class="val" id="e-w-reset"><h4>Reset sterownika synchr. elewacja <span class="ax axb">obie</span> <code>syncResetElevation</code></h4><div class="meta"><span>Wartość domyślna: <b>wył.</b></span><span>Dozwolone: <b>wył. · J23</b></span><span>Obowiązuje: <b>tylko przy stojących napędach</b></span></div><p>Czy i gdzie podłączone jest wejście resetu (RST) sterownika synchronicznego. Niektóre sterowniki synchroniczne blokują się po zaniku prądu w trakcie ruchu, dopóki RST nie zostanie na krótko połączone z COM; wtedy całkowicie wsuwają napędy.</p><div class="rec"><div class="rk"><b>Samba-Solar-Rack</b><b>J23</b> (sterownik synchroniczny BST-KZQ-15A-2).</div><div class="ot"><b>Inny rack</b><b>wył.</b>, jeśli twój sterownik nie ma wejścia resetu lub nie jest ono podłączone.</div></div></div>
 <div class="val" id="e-w-reset-az"><h4>Reset sterownika synchr. azymut <span class="ax ax2">2 osie</span> <code>syncResetAzimuth</code></h4><div class="meta"><span>Wartość domyślna: <b>wył.</b></span><span>Dozwolone: <b>wył. · J23</b></span><span>Obowiązuje: <b>tylko przy stojących napędach</b></span></div><p>Jak wyżej, dla obrotu (zacisk J23, styki 3–4).</p><div class="rec"><div class="rk"><b>Samba-Solar-Rack</b>–</div><div class="ot"><b>Inny rack</b>Jak wyżej.</div></div></div>
 <div class="val" id="e-w-standort"><h4>Lokalizacja: szerokość (północ dodatnia) / długość (wschód dodatni) <span class="ax axb">obie</span> <code>siteLatitude, siteLongitude</code></h4><div class="meta"><span>Wartość domyślna: <b>0 / 0 = nie wpisano</b></span><span>Dozwolone: <b>szerokość −90 do 90, długość −180 do 180 stopni</b></span><span>Obowiązuje: <b>od razu</b></span></div><p>Gdzie stoi rack. Potrzebne do wschodu i zachodu słońca. Najwygodniej przez mapę (rozdział 6.2).</p><div class="rec"><div class="rk"><b>Samba-Solar-Rack</b>Wpisz swoją miejscowość.</div><div class="ot"><b>Inny rack</b>Wpisz swoją miejscowość.</div></div></div>
 <div class="val" id="e-w-ausrichtung"><h4>Kierunek racka (południe 0, zachód dodatni) <span class="ax ax1">1 oś</span> <code>rackAzimuth</code></h4><div class="meta"><span>Wartość domyślna: <b>0°</b></span><span>Dozwolone: <b>−90 do 90 stopni, pełne stopnie</b></span><span>Obowiązuje: <b>od razu</b></span></div><p>W którą stronę patrzą panele (rozdział 6.3).</p><div class="rec"><div class="rk"><b>Samba-Solar-Rack</b>Zmierz kompasem na ustawionym racku.</div><div class="ot"><b>Inny rack</b>Tak samo.</div></div></div>
@@ -1083,7 +1084,7 @@ h2 .num { white-space: nowrap; }
 <section id="e-web">
 <h2><span class="num">8</span>Interfejs WWW: ustawianie zdalne</h2>
 <p class="lead">Gdy Wi-Fi jest połączone, możesz oglądać, obsługiwać i ustawiać instalację w przeglądarce telefonu lub komputera. Strona wygląda jak wyświetlacz. Wyświetlacz pozostaje jednak urządzeniem głównym: wszystko, co jest dostępne zdalnie, jest też na wyświetlaczu, a niektóre rzeczy tylko tam.</p>
-<div class="note open"><strong>Stan testów</strong><p>Podgląd i aktualizacja przez sieć zostały wypróbowane na płycie testowej (w symulacji, bez płytki). Obsługa i ustawianie zdalne nie zostały tam jeszcze wypróbowane; mapa lokalizacji, słońce i raport z testu są nowe w 0.7.0 i sprawdzone tylko na komputerze.</p></div>
+<div class="note open"><strong>Stan testów</strong><p>Podgląd i aktualizacja przez sieć zostały wypróbowane na płycie testowej (w symulacji, bez płytki). Obsługa i ustawianie zdalne nie zostały tam jeszcze wypróbowane; mapa lokalizacji, słońce i raport z testu są nowe w 0.7.0 i sprawdzone tylko na komputerze; tak samo asystent ustawień.</p></div>
 <h3>Otwieranie i logowanie</h3>
 <ol class="steps">
 <li><strong>Otwórz adres</strong>W tej samej sieci Wi-Fi wpisz w przeglądarce adres z ekranu SIEĆ albo <code>http://samba-solar-track.local</code>. <em>Wynik:</em> pojawia się przegląd; bez logowania na górze widać „TYLKO PODGLĄD”.</li>
@@ -1109,6 +1110,7 @@ h2 .num { white-space: nowrap; }
 <tr><td>KONFIGURACJA</td><td>Wgranie firmware lub instalacja z internetu; zakończenie symulacji</td><td>z tokenem; nie podczas burzy i nie, gdy jakiś napęd jedzie</td></tr>
 <tr><td>USTAWIENIA</td><td>wszystkie wartości z <a href="#e-werte">rozdziału 7</a></td><td>regulacja i uruchomienie od razu lub przy postoju; wartości bezpieczeństwa, kierunek pozycji poziomej i dane prędkości wiatru dopiero po potwierdzeniu na wyświetlaczu</td></tr>
 <tr><td>USTAWIENIA</td><td>ZRESETUJ STEROWNIK SYNCHRONICZNY</td><td>z pytaniem w przeglądarce</td></tr>
+<tr><td>USTAWIENIA</td><td>ASYSTENT USTAWIEŃ: wszystkie wartości krok po kroku</td><td>zapis dopiero na końcu lub przy wyjściu; potem jak wyżej</td></tr>
 </tbody></table></div>
 <h4>Lokalizacja i kierunek w przeglądarce</h4>
 <p>W przeglądarce jest mapa ulic (Leaflet z mapami OpenStreetMap) i wyszukiwarka miejscowości (Nominatim). Obrazy mapy pobiera z internetu twoja przeglądarka, nie urządzenie; bez internetu pola liczbowe i tak działają.</p>
@@ -1121,6 +1123,25 @@ h2 .num { white-space: nowrap; }
 <figure><div class="frame"><img src="../img/web_pl/sonne_eine_achse.png" alt="Interfejs WWW ze słońcem, jedna oś" width="2560" height="2800"></div><figcaption><b>Rys. 82</b> – <span class="ax ax1">1 oś</span> Pod przeglądem sekcja SŁOŃCE z łukiem dnia.</figcaption></figure>
 <figure><div class="frame"><img src="../img/web_pl/setup_offen.png" alt="Interfejs WWW, kreator konfiguracji otwarty" width="2560" height="2800"></div><figcaption><b>Rys. 83</b> – Dopóki brakuje kreatora konfiguracji: fioletowy pasek „KONTYNUUJ NA EKRANIE”.</figcaption></figure>
 </div>
+<h3 id="e-assistent">Asystent ustawień</h3>
+<p>Asystent przechodzi po kolei przez wszystkie wartości twojej instalacji, w ośmiu rozdziałach: Napędy, Nachylenie na polecenie, Anemometr, Ochrona przed burzą, Czujnik słońca, Lokalizacja, Nadążanie, Noc i chmury. Do każdej wartości pokazuje obraz, wartość w urządzeniu, wartość domyślną, granice i kiedy wartość obowiązuje. Pod spodem wyjaśnia, o co chodzi, jak znaleźć najlepszą dla siebie wartość i co zalecamy. Tam, gdzie to pomaga, pokazuje bieżącą wartość pomiaru: wiatr, jasność, odchylenie słońca lub cztery wejścia czujnika słońca. Wartości, których twoja instalacja nie ma, pomija.</p>
+<ol class="steps">
+<li><strong>USTAWIENIA → URUCHOM ASYSTENTA</strong><em>Wynik:</em> Pojawia się strona startowa asystenta z listą rozdziałów.</li>
+<li><strong>WSZYSTKIE WARTOŚCI PO KOLEI</strong>albo dotknij rozdziału. Przyciskami DALEJ i WSTECZ idziesz krok po kroku; przez listę rozdziałów i pasek u góry przeskakujesz bezpośrednio. <em>Wynik:</em> Wartość z obrazem, polem wprowadzania i pomocą.</li>
+<li><strong>Ustaw wartość</strong>Przyciskami − i +, suwakiem, wpisując lub dotykając jednej z opcji. WARTOŚĆ FABRYCZNA ustawia wartość domyślną, COFNIJ wartość, którą ma urządzenie. <em>Wynik:</em> Wartość jest oznaczona na żółto jako „zmieniono”; urządzenie jeszcze jej nie ma.</li>
+<li><strong>Podsumowanie → ZAPISZ</strong><em>Wynik:</em> Lista pokazuje dla każdej wartości, co zrobiło urządzenie: przyjęto, potwierdź na ekranie lub odrzucono z podaniem powodu. GOTOWE zamyka asystenta.</li>
+</ol>
+<p>Przyciskiem ZAKOŃCZ przerywasz w dowolnej chwili. Jeśli coś zmieniłeś, asystent pyta: ZAPISZ I ZAKOŃCZ, ODRZUĆ I ZAKOŃCZ lub EDYTUJ DALEJ. Bez zalogowania możesz wszystko oglądać, ale nie zapisywać. Wartości bezpieczeństwa, kierunek pozycji poziomej i dane prędkości wiatru potwierdzasz po zapisaniu na wyświetlaczu, jak przy każdej zmianie zdalnej. Wartości „tylko przy stojących napędach” urządzenie odrzuca, dopóki jakiś napęd jedzie; wtedy zapisz jeszcze raz później.</p>
+<div class="phones">
+<figure><div class="frame"><img src="../img/web_pl/assistent_start.png" alt="Strona startowa asystenta ustawień" width="780" height="3000"></div><figcaption><b>Rys. 83a</b> – Strona startowa: jak działa asystent, pod spodem rozdziały z liczbą wartości.</figcaption></figure>
+<figure><div class="frame"><img src="../img/web_pl/assistent_wert.png" alt="Wartość w asystencie ustawień na telefonie" width="780" height="3500"></div><figcaption><b>Rys. 83b</b> – Wartość na telefonie: próg burzy na skali Beauforta, pole wprowadzania, stan w urządzeniu i pomoc.</figcaption></figure>
+</div>
+<div class="shots">
+<figure><div class="frame"><img src="../img/web_pl/assistent_breit.png" alt="Asystent ustawień na komputerze" width="2560" height="2600"></div><figcaption><b>Rys. 83c</b> – Na komputerze po lewej rozdziały, po prawej obraz, pole wprowadzania i pomoc.</figcaption></figure>
+<figure><div class="frame"><img src="../img/web_pl/assistent_sensor.png" alt="Przypisanie czujnika słońca w asystencie ustawień" width="2560" height="2600"></div><figcaption><b>Rys. 83d</b> – Czujnik słońca: cztery strony, bieżąca jasność każdego wejścia i zaznaczony zacisk na płytce.</figcaption></figure>
+</div>
+<div class="note warn"><strong>Obrazy są schematyczne</strong><p>Obrazy w asystencie pokazują, o co chodzi; nie są w skali i nie przedstawiają dokładnie twojego racka, twojego napędu ani twojego anemometru. Wiążące są instrukcje producentów i instrukcja montażu twojego racka.</p></div>
+
 <h3 id="e-nur-display">Co działa tylko na wyświetlaczu i dlaczego</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>Tylko na wyświetlaczu</th><th>Dlaczego</th></tr></thead>
@@ -1152,7 +1173,7 @@ h2 .num { white-space: nowrap; }
 <tr><td>Krok 3: pole 0x70 czerwone</td><td>Płytka nie jest prawidłowo nałożona, usterka układu.</td><td>Wyłącz zasilanie, sprawdź płytkę na listwie gniazd J8. Bez 0x70 nic nie jedzie.</td></tr>
 <tr><td>Krok 3: 24 V lub 5 V czerwone</td><td>Zasilacz sterownika wyłączony, bezpiecznik, przetwornica.</td><td>Sprawdź zasilacz i bezpiecznik (instrukcja okablowania, tylko po niemiecku).</td></tr>
 <tr><td>Krok 3: AKU czerwone</td><td>Blokada ładowania nieprawdopodobna.</td><td>Instrukcja budowy i obsługi, rozdział 7.</td></tr>
-<tr><td>Krok 3: 0x72 czerwone</td><td>Wybrano reset na J23, układ nie odpowiada (płytka sprzed projektu 0.12?).</td><td>W kroku 2 ustaw reset na „wył.” lub sprawdź płytkę.</td></tr>
+<tr><td>Krok 3: 0x72 czerwone</td><td>Wybrano reset na J23, układ nie odpowiada (układ uszkodzony).</td><td>Sprawdź płytkę RearCircuitBoard_10 (układ U24 i jego luty); do tego czasu w kroku 2 ustaw reset na „wył.”.</td></tr>
 <tr><td>„Anemometr nie został jeszcze obrócony.”</td><td>Wskazanie wzrosło o mniej niż 2 km/h lub anemometr nie odpowiada.</td><td>Obróć mocniej. Jeśli nie odpowiada: linia RS485 (A/B zamienione?), zasilanie, <a href="#e-w-wind">adres i baud</a>.</td></tr>
 <tr><td>Kierunek wiatru nie pokazuje północy</td><td>Czujnik zamontowany obrócony lub błędne wartości.</td><td>Ustaw znacznik północy czujnika, sprawdź wartości kierunku wiatru, POWTÓRZ.</td></tr>
 <tr><td>Przy PŁASKIEJ rack stał się bardziej stromy</td><td>Kierunek pozycji poziomej odwrotny.</td><td>Dotknij NIE: urządzenie zmienia ustawienie. POWTÓRZ.</td></tr>
@@ -1248,7 +1269,7 @@ h2 .num { white-space: nowrap; }
 <tr><td><a href="#e-w-hall">Odczyt Halla obecny</a></td><td>1</td><td>nie</td><td>tak / nie</td><td>postój</td><td class="rk">tak, z HallTapBoard</td></tr>
 <tr><td><a href="#e-w-hall-inv">Odwróć kierunek liczenia Halla</a></td><td>1</td><td>nie</td><td>tak / nie</td><td>postój</td><td class="rk">nie</td></tr>
 <tr><td><a href="#e-w-hall-st">Impulsy Halla na skok</a></td><td>1</td><td>0 = nieskalibrowany</td><td>0 lub 1000 do 2000000</td><td>postój</td><td class="rk">skalibrować</td></tr>
-<tr><td><a href="#e-w-reset">Reset sterownika synchr. elewacja</a></td><td>1+2</td><td>wył.</td><td>wył. · J23 · J5 (J5 tylko przy 1 osi)</td><td>postój</td><td class="rk">J23</td></tr>
+<tr><td><a href="#e-w-reset">Reset sterownika synchr. elewacja</a></td><td>1+2</td><td>wył.</td><td>wył. · J23</td><td>postój</td><td class="rk">J23</td></tr>
 <tr><td><a href="#e-w-reset-az">Reset sterownika synchr. azymut</a></td><td>2</td><td>wył.</td><td>wył. · J23</td><td>postój</td><td class="rk">–</td></tr>
 <tr><td><a href="#e-w-standort">Lokalizacja: szerokość (północ dodatnia) / długość (wschód dodatni)</a></td><td>1+2</td><td>0 / 0 = nie wpisano</td><td>szerokość −90 do 90, długość −180 do 180 stopni</td><td>od razu</td><td class="rk">twoja miejscowość</td></tr>
 <tr><td><a href="#e-w-ausrichtung">Kierunek racka (południe 0, zachód dodatni)</a></td><td>1</td><td>0°</td><td>−90 do 90 stopni, pełne stopnie</td><td>od razu</td><td class="rk">zmierzyć</td></tr>
@@ -1339,6 +1360,9 @@ h2 .num { white-space: nowrap; }
 <div class="table-wrap"><table>
 <thead><tr><th>Wydanie</th><th>Data</th><th>Zmiana</th></tr></thead>
 <tbody>
+<tr><td>0.8.2</td><td>11/2026</td><td>Reset sterownika synchr. elewacja: już tylko WYŁ. lub J23, reset przez J5 odpada. Jeśli 0x72 w kroku 3 jest czerwone, układ jest uszkodzony: sprawdź płytkę.</td></tr>
+<tr><td>0.8.1</td><td>11/2026</td><td>Asystent ustawień: obraz zmontowanej płytki z dokładnie zaznaczonym zaciskiem, nowy Rys. 83d.</td></tr>
+<tr><td>0.8.0</td><td>11/2026</td><td>Asystent ustawień w interfejsie WWW: wszystkie wartości krok po kroku z obrazem, objaśnieniem, zaleceniem i bieżącą wartością pomiaru, zapis na końcu (rozdział 8, rys. 83a do 83d); odesłanie do niego w rozdziale 7.</td></tr>
 <tr><td>0.7.6</td><td>11/2026</td><td>Raport z testu: w interfejsie WWW POKAŻ jako zaprojektowany arkusz (jasny lub ciemny) i ZAPISZ JAKO PDF, obok TEKST; obraz strony FIRMWARE z 0.7.6.</td></tr>
 <tr><td>0.7.0</td><td>11/2026</td><td>Pierwsze wydanie dla firmware 0.7.0: konfiguracja na wyświetlaczu, kreator konfiguracji dla jednej i dwóch osi, lokalizacja, kierunek, słońce i noc, wszystkie ustawiane wartości z zaleceniami dla Samba-Solar-Rack i innych racków, interfejs WWW, szukanie usterek. Firmware testowany tylko na komputerze.</td></tr>
 </tbody></table></div>

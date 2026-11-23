@@ -691,7 +691,7 @@ h2 .num { white-space: nowrap; }
 <div class="else"><b>Sinon</b><p>Si vous ne savez pas, laissez le réglage d'usine. Les étapes suivantes vérifient.</p></div>
 </div>
 <div class="split">
-<div class="s1"><h4>Samba-Solar-Rack 2.0-E Plus</h4><p>Fin de course élévation : <b>non</b> · Capteur Hall : <b>oui</b>, si le HallTapBoard est installé · Structure : <b>G2</b> · Reset commande synchrone élévation : <b>J23</b> (carte à partir de l'ébauche 0.12, commande synchrone BST-KZQ-15A-2).</p></div>
+<div class="s1"><h4>Samba-Solar-Rack 2.0-E Plus</h4><p>Fin de course élévation : <b>non</b> · Capteur Hall : <b>oui</b>, si le HallTapBoard est installé · Structure : <b>G2</b> · Reset commande synchrone élévation : <b>J23</b> (commande synchrone BST-KZQ-15A-2).</p></div>
 <div class="s2"><h4>Autre rack</h4><p>Fins de course : <b>oui</b> seulement si vos propres fins de course en bout de course sont raccordés à la carte. Structure : <b>linéaire</b>. Reset : <b>arrêt</b>, sauf si votre commande synchrone a une entrée de reset et qu'elle est raccordée.</p></div>
 </div>
 </div>
@@ -718,7 +718,7 @@ h2 .num { white-space: nowrap; }
 <tr><td>24 V</td><td>24 V de l'alimentation</td><td>alimentation de la commande coupée ou fusible</td></tr>
 <tr><td>5 V</td><td>5 V pour l'écran</td><td>le convertisseur de tension de la carte ne fournit rien</td></tr>
 <tr><td>BATT.</td><td>Blocage de charge de la batterie et alimentation du capteur</td><td>blocage de charge non plausible (voir le manuel de montage et d'utilisation, chapitre 7)</td></tr>
-<tr><td>0x72</td><td>Composant des contacts de reset (bornier J23)</td><td>gris si aucun reset n'est choisi sur J23 ; rouge s'il est choisi mais ne répond pas (carte antérieure à l'ébauche 0.12 ?)</td></tr>
+<tr><td>0x72</td><td>Composant des contacts de reset (bornier J23)</td><td>gris si aucun reset n'est choisi sur J23 ; rouge s'il est choisi mais ne répond pas (composant défaillant, vérifier la carte)</td></tr>
 </tbody></table></div>
 </div>
 
@@ -807,7 +807,7 @@ h2 .num { white-space: nowrap; }
 <div class="see"><b>Ce que vous voyez</b><p>« La commande synchrone des vérins a une entrée de reset. L'appareil va la déclencher. » et la touche DÉCLENCHER LE RESET.</p></div>
 <div class="do"><b>Ce que vous faites</b><p>DÉCLENCHER LE RESET, regarder. Avec 2 axes et deux resets, les deux se déroulent l'un après l'autre.</p></div>
 <div class="must"><b>Ce qui doit se passer</b><p>La commande synchrone rentre entièrement les vérins (sur le rack : à plat). « Reset vérifié. »</p></div>
-<div class="else"><b>Sinon</b><p>« Réinit. impossible (vérifier raccord ou composant). » : il n'a pas commencé dans les 20 s ; vérifier le bornier J23 ou J5 et la valeur <a href="#e-w-reset">reset</a>. « RESET INTERROMPU » : la cause figure dans la barre d'état ; ensuite RÉPÉTER.</p></div>
+<div class="else"><b>Sinon</b><p>« Réinit. impossible (vérifier raccord ou composant). » : il n'a pas commencé dans les 20 s ; vérifier le bornier J23 et la valeur <a href="#e-w-reset">reset</a>. « RESET INTERROMPU » : la cause figure dans la barre d'état ; ensuite RÉPÉTER.</p></div>
 </div>
 <div class="note open"><strong>Hypothèse</strong><p>La durée de l'impulsion de reset (5 s) et le comportement de la commande synchrone ensuite ne sont pas encore mesurés sur le rack.</p></div>
 </div>
@@ -1012,6 +1012,7 @@ h2 .num { white-space: nowrap; }
 <tr><td>seulement moteurs à l'arrêt</td><td>La modification est refusée tant qu'un moteur est en marche. Attendez un peu ou attendez la fin de PARQUER À PLAT, puis réessayez.</td></tr>
 <tr><td>à l'écran immédiatement ; à distance seulement après confirmation</td><td>Si la valeur vient du navigateur ou d'ioBroker, l'écran affiche une demande de confirmation avec l'ancienne et la nouvelle valeur. Seul APPLIQUER la rend valable. Les propositions ne survivent pas à un redémarrage.</td></tr>
 </tbody></table></div>
+<div class="note info"><strong>Dans le navigateur aussi, pas à pas</strong><p>Dans l'interface web, l'assistant de réglage vous guide à travers toutes les valeurs de votre installation, l'une après l'autre, avec image, explication et recommandation (<a href="#e-assistent">chapitre 8</a>).</p></div>
 <p>Seule une partie des valeurs apparaît sur chaque installation : les valeurs de l'azimut seulement avec 2 axes ; durées de course, structure, capteur Hall, angles favoris, orientation et temps couvert seulement avec 1 axe ; les valeurs de direction du vent seulement avec un anémomètre à direction. Les marques l'indiquent.</p>
 
 <h3 id="e-w-sicherheit">SÉCURITÉ</h3>
@@ -1042,7 +1043,7 @@ h2 .num { white-space: nowrap; }
 <div class="val" id="e-w-hall"><h4>Capteur Hall présent <span class="ax ax1">1 axe</span> <code>elevHall</code></h4><div class="meta"><span>Préréglage : <b>non</b></span><span>Permis : <b>oui / non</b></span><span>S'applique : <b>seulement moteurs à l'arrêt</b></span></div><p>Oui : le HallTapBoard transmet les impulsions du moteur à la carte (entrée J22). L'appareil mesure alors l'inclinaison au lieu de l'estimer, et détecte si le moteur roule vraiment. Avec deux axes, il reste désactivé.</p><div class="rec"><div class="rk"><b>Samba-Solar-Rack</b><b>oui</b> si le HallTapBoard est installé sur la commande synchrone, sinon non.</div><div class="ot"><b>Autre rack</b>Oui seulement si un moteur à capteur Hall est raccordé à J22 via un HallTapBoard.</div></div></div>
 <div class="val" id="e-w-hall-inv"><h4>Inverser le sens de comptage Hall <span class="ax ax1">1 axe</span> <code>elevHallInvert</code></h4><div class="meta"><span>Préréglage : <b>non</b></span><span>Permis : <b>oui / non</b></span><span>S'applique : <b>seulement moteurs à l'arrêt</b></span></div><p>Inverse le sens de comptage lorsque les canaux A et B sont raccordés dans l'autre sens.</p><div class="rec"><div class="rk"><b>Samba-Solar-Rack</b>non ; ne changer que si l'étalonnage signale « HALL COMPTE À REBOURS ».</div><div class="ot"><b>Autre rack</b>De même.</div></div></div>
 <div class="val" id="e-w-hall-st"><h4>Pas Hall par course <span class="ax ax1">1 axe</span> <code>elevHallSteps</code></h4><div class="meta"><span>Préréglage : <b>0 = non étalonné</b></span><span>Permis : <b>0 ou 1000 à 2000000</b></span><span>S'applique : <b>seulement moteurs à l'arrêt</b></span></div><p>Nombre de pas Hall que le moteur compte sur toute la course. Saisi par l'étalonnage (moyenne de HAUT et BAS).</p><div class="rec"><div class="rk"><b>Samba-Solar-Rack</b>Laisser l'étalonnage le faire.</div><div class="ot"><b>Autre rack</b>Laisser l'étalonnage le faire ; à la main seulement si la valeur est connue.</div></div></div>
-<div class="val" id="e-w-reset"><h4>Reset commande synchrone élévation <span class="ax axb">les deux</span> <code>syncResetElevation</code></h4><div class="meta"><span>Préréglage : <b>arrêt</b></span><span>Permis : <b>arrêt · J23 · J5 (J5 seulement avec 1 axe)</b></span><span>S'applique : <b>seulement moteurs à l'arrêt</b></span></div><p>Si et où l'entrée de reset (RST) d'une commande synchrone est raccordée. Certaines commandes synchrones se bloquent après une coupure de courant pendant une course, jusqu'à ce que RST soit brièvement relié à COM ; elles rentrent alors complètement les moteurs.</p><div class="rec"><div class="rk"><b>Samba-Solar-Rack</b><b>J23</b> (commande synchrone BST-KZQ-15A-2, carte à partir de l'ébauche 0.12).</div><div class="ot"><b>Autre rack</b><b>arrêt</b> si votre commande n'a pas d'entrée de reset ou si elle n'est pas raccordée. J5 seulement avec un axe, car le contact EST est alors libre.</div></div></div>
+<div class="val" id="e-w-reset"><h4>Reset commande synchrone élévation <span class="ax axb">les deux</span> <code>syncResetElevation</code></h4><div class="meta"><span>Préréglage : <b>arrêt</b></span><span>Permis : <b>arrêt · J23</b></span><span>S'applique : <b>seulement moteurs à l'arrêt</b></span></div><p>Si et où l'entrée de reset (RST) d'une commande synchrone est raccordée. Certaines commandes synchrones se bloquent après une coupure de courant pendant une course, jusqu'à ce que RST soit brièvement relié à COM ; elles rentrent alors complètement les moteurs.</p><div class="rec"><div class="rk"><b>Samba-Solar-Rack</b><b>J23</b> (commande synchrone BST-KZQ-15A-2).</div><div class="ot"><b>Autre rack</b><b>arrêt</b> si votre commande n'a pas d'entrée de reset ou si elle n'est pas raccordée.</div></div></div>
 <div class="val" id="e-w-reset-az"><h4>Reset commande synchrone azimut <span class="ax ax2">2 axes</span> <code>syncResetAzimuth</code></h4><div class="meta"><span>Préréglage : <b>arrêt</b></span><span>Permis : <b>arrêt · J23</b></span><span>S'applique : <b>seulement moteurs à l'arrêt</b></span></div><p>Comme ci-dessus, pour la rotation (borne J23, pôles 3–4).</p><div class="rec"><div class="rk"><b>Samba-Solar-Rack</b>–</div><div class="ot"><b>Autre rack</b>Comme ci-dessus.</div></div></div>
 <div class="val" id="e-w-standort"><h4>Lieu : latitude (nord positif) / longitude (est positif) <span class="ax axb">les deux</span> <code>siteLatitude, siteLongitude</code></h4><div class="meta"><span>Préréglage : <b>0 / 0 = non saisi</b></span><span>Permis : <b>latitude −90 à 90, longitude −180 à 180 degrés</b></span><span>S'applique : <b>immédiatement</b></span></div><p>L'emplacement du rack. Pour le lever et le coucher du soleil. Le plus simple est de passer par la carte (chapitre 6.2).</p><div class="rec"><div class="rk"><b>Samba-Solar-Rack</b>Saisissez votre lieu.</div><div class="ot"><b>Autre rack</b>Saisissez votre lieu.</div></div></div>
 <div class="val" id="e-w-ausrichtung"><h4>Orientation du rack (sud 0, ouest positif) <span class="ax ax1">1 axe</span> <code>rackAzimuth</code></h4><div class="meta"><span>Préréglage : <b>0°</b></span><span>Permis : <b>−90 à 90 degrés, degrés entiers</b></span><span>S'applique : <b>immédiatement</b></span></div><p>La direction vers laquelle regardent les panneaux (chapitre 6.3).</p><div class="rec"><div class="rk"><b>Samba-Solar-Rack</b>À mesurer au compas sur le rack installé.</div><div class="ot"><b>Autre rack</b>De même.</div></div></div>
@@ -1083,7 +1084,7 @@ h2 .num { white-space: nowrap; }
 <section id="e-web">
 <h2><span class="num">8</span>Interface web : régler à distance</h2>
 <p class="lead">Lorsque le Wi-Fi est connecté, vous pouvez afficher, commander et régler l'installation dans le navigateur d'un téléphone ou d'un PC. La page ressemble à l'écran. L'écran reste toutefois l'appareil principal : tout ce qui existe à distance existe aussi à l'écran, et certaines choses n'existent que là.</p>
-<div class="note open"><strong>État des essais</strong><p>L'affichage et la mise à jour par le réseau ont été essayés sur la carte de test (en simulation, sans carte RearCircuitBoard_10). La commande et le réglage à distance n'y ont pas encore été essayés ; la carte du lieu, le soleil et le rapport de vérification sont nouveaux dans la 0.7.0 et vérifiés seulement sur PC.</p></div>
+<div class="note open"><strong>État des essais</strong><p>L'affichage et la mise à jour par le réseau ont été essayés sur la carte de test (en simulation, sans carte RearCircuitBoard_10). La commande et le réglage à distance n'y ont pas encore été essayés ; la carte du lieu, le soleil et le rapport de vérification sont nouveaux dans la 0.7.0 et vérifiés seulement sur PC ; de même pour l'assistant de réglage.</p></div>
 <h3>Ouvrir et se connecter</h3>
 <ol class="steps">
 <li><strong>Ouvrir l'adresse</strong>Dans le même Wi-Fi, saisissez dans le navigateur l'adresse affichée sur l'écran RÉSEAU, ou <code>http://samba-solar-track.local</code>. <em>Résultat :</em> la vue d'ensemble apparaît ; sans connexion, « AFFICHAGE SEUL » est indiqué en haut.</li>
@@ -1109,6 +1110,7 @@ h2 .num { white-space: nowrap; }
 <tr><td>PARAMÈTRES</td><td>Installer un firmware ou l'installer depuis Internet ; quitter la simulation</td><td>avec token ; pas pendant une tempête et pas tant qu'un moteur est en marche</td></tr>
 <tr><td>RÉGLAGES</td><td>toutes les valeurs du <a href="#e-werte">chapitre 7</a></td><td>Régulation et mise en service immédiatement ou à l'arrêt ; valeurs de sécurité, sens de la position à plat et données de vitesse du vent seulement après confirmation à l'écran</td></tr>
 <tr><td>RÉGLAGES</td><td>RÉINITIALISER LA COMMANDE SYNCHRONE</td><td>avec demande de confirmation dans le navigateur</td></tr>
+<tr><td>RÉGLAGES</td><td>ASSISTANT DE RÉGLAGE : toutes les valeurs pas à pas</td><td>enregistré seulement à la fin ou en quittant ; ensuite comme ci-dessus</td></tr>
 </tbody></table></div>
 <h4>Lieu et orientation dans le navigateur</h4>
 <p>Le navigateur propose une carte routière (Leaflet avec des cartes d'OpenStreetMap) et une recherche de lieu (Nominatim). C'est votre navigateur qui charge les images de carte depuis Internet, pas l'appareil ; sans Internet, les champs numériques fonctionnent quand même.</p>
@@ -1121,6 +1123,25 @@ h2 .num { white-space: nowrap; }
 <figure><div class="frame"><img src="../img/web_fr/sonne_eine_achse.png" alt="Interface web avec soleil, un axe" width="2560" height="2800"></div><figcaption><b>Fig. 82</b> – <span class="ax ax1">1 axe</span> Sous la vue d'ensemble, la section SOLEIL avec la course du soleil.</figcaption></figure>
 <figure><div class="frame"><img src="../img/web_fr/setup_offen.png" alt="Interface web, programme de mise en route ouvert" width="2560" height="2800"></div><figcaption><b>Fig. 83</b> – Tant que le programme de mise en route manque : bandeau violet « CONTINUER À L'ÉCRAN ».</figcaption></figure>
 </div>
+<h3 id="e-assistent">L'assistant de réglage</h3>
+<p>L'assistant passe en revue une à une toutes les valeurs de votre installation, en huit chapitres : Vérins, Inclinaison sur ordre, Anémomètre, Protection tempête, Capteur solaire, Lieu, Suivi, Nuit et nuages. Pour chaque valeur, il montre une image, la valeur dans l'appareil, le préréglage, les limites et quand la valeur s'applique. En dessous, il explique de quoi il s'agit, comment trouver votre meilleure valeur et ce que nous recommandons. Là où c'est utile, il affiche la mesure actuelle : vent, luminosité, écart du soleil ou les quatre entrées du capteur solaire. Les valeurs que votre installation n'a pas sont omises.</p>
+<ol class="steps">
+<li><strong>RÉGLAGES → LANCER L'ASSISTANT</strong><em>Résultat :</em> la page d'accueil de l'assistant apparaît avec la liste des chapitres.</li>
+<li><strong>TOUTES LES VALEURS DANS L'ORDRE</strong>ou touchez un chapitre. Avec SUIVANT et RETOUR, vous avancez pas à pas ; la liste des chapitres et la barre du haut permettent de sauter directement. <em>Résultat :</em> une valeur avec image, saisie et aide.</li>
+<li><strong>Régler la valeur</strong>Avec − et +, le curseur, en saisissant la valeur ou en touchant un choix. VALEUR D'USINE règle le préréglage, DÉFAIRE la valeur qu'a l'appareil. <em>Résultat :</em> la valeur est marquée en jaune comme « modifié » ; l'appareil ne l'a pas encore.</li>
+<li><strong>Récapitulatif → ENREGISTRER</strong><em>Résultat :</em> une liste montre pour chaque valeur ce que l'appareil a fait : appliqué, à confirmer à l'écran, ou refusé avec le motif. TERMINÉ ferme l'assistant.</li>
+</ol>
+<p>Avec TERMINER, vous arrêtez à tout moment. Si vous avez modifié quelque chose, l'assistant demande : ENREGISTRER ET TERMINER, REJETER ET TERMINER ou CONTINUER À MODIFIER. Sans connexion, vous pouvez tout voir, mais pas enregistrer. Les valeurs de sécurité, le sens de la position à plat et les données de vitesse du vent se confirment à l'écran après l'enregistrement, comme pour toute modification à distance. Les valeurs « seulement moteurs à l'arrêt » sont refusées par l'appareil tant qu'un moteur est en marche ; enregistrez alors à nouveau plus tard.</p>
+<div class="phones">
+<figure><div class="frame"><img src="../img/web_fr/assistent_start.png" alt="Page d&#x27;accueil de l&#x27;assistant de réglage" width="780" height="3000"></div><figcaption><b>Fig. 83a</b> – Page d'accueil : comment l'assistant fonctionne, en dessous les chapitres avec le nombre de valeurs.</figcaption></figure>
+<figure><div class="frame"><img src="../img/web_fr/assistent_wert.png" alt="Une valeur dans l&#x27;assistant de réglage sur le téléphone" width="780" height="3500"></div><figcaption><b>Fig. 83b</b> – Une valeur sur le téléphone : le seuil de tempête sur l'échelle de Beaufort, saisie, état dans l'appareil et aide.</figcaption></figure>
+</div>
+<div class="shots">
+<figure><div class="frame"><img src="../img/web_fr/assistent_breit.png" alt="Assistant de réglage sur le PC" width="2560" height="2600"></div><figcaption><b>Fig. 83c</b> – Sur le PC, les chapitres à gauche, à droite image, saisie et aide.</figcaption></figure>
+<figure><div class="frame"><img src="../img/web_fr/assistent_sensor.png" alt="Attribution du capteur solaire dans l&#x27;assistant de réglage" width="2560" height="2600"></div><figcaption><b>Fig. 83d</b> – Capteur solaire : les quatre côtés, la luminosité actuelle de chaque entrée et la borne marquée sur la carte.</figcaption></figure>
+</div>
+<div class="note warn"><strong>Les images sont des représentations de principe</strong><p>Les images de l'assistant montrent de quoi il s'agit ; elles ne sont pas à l'échelle et ne montrent pas exactement votre rack, votre moteur ou votre anémomètre. Font foi les notices des fabricants et le manuel de montage de votre rack.</p></div>
+
 <h3 id="e-nur-display">Ce qui ne fonctionne qu'à l'écran, et pourquoi</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>Seulement à l'écran</th><th>Pourquoi</th></tr></thead>
@@ -1152,7 +1173,7 @@ h2 .num { white-space: nowrap; }
 <tr><td>Étape 3 : champ 0x70 rouge</td><td>Carte mal enfichée, composant en défaut.</td><td>Couper l'alimentation, vérifier la carte sur le connecteur femelle J8. Sans 0x70, rien ne bouge.</td></tr>
 <tr><td>Étape 3 : 24 V ou 5 V rouge</td><td>Alimentation de la commande coupée, fusible, convertisseur.</td><td>Vérifier l'alimentation et le fusible (manuel de câblage, uniquement en allemand).</td></tr>
 <tr><td>Étape 3 : BATT. rouge</td><td>Blocage de charge non plausible.</td><td>Manuel de montage et d'utilisation, chapitre 7.</td></tr>
-<tr><td>Étape 3 : 0x72 rouge</td><td>Reset sur J23 choisi, le composant ne répond pas (carte antérieure à l'ébauche 0.12 ?).</td><td>À l'étape 2, régler le reset sur « arrêt » ou vérifier la carte.</td></tr>
+<tr><td>Étape 3 : 0x72 rouge</td><td>Reset sur J23 choisi, le composant ne répond pas (composant défaillant).</td><td>Vérifier la carte RearCircuitBoard_10 (composant U24 et ses soudures) ; en attendant, régler le reset sur « arrêt » à l'étape 2.</td></tr>
 <tr><td>« L'anémomètre n'a pas encore été tourné. »</td><td>L'affichage a augmenté de moins de 2 km/h, ou l'anémomètre ne répond pas.</td><td>Tourner plus fort. S'il ne répond pas : ligne RS485 (A/B inversés ?), alimentation, <a href="#e-w-wind">adresse et débit</a>.</td></tr>
 <tr><td>La direction du vent n'indique pas le nord</td><td>Capteur monté de travers ou valeurs fausses.</td><td>Aligner le repère nord du capteur, vérifier les valeurs de direction du vent, RÉPÉTER.</td></tr>
 <tr><td>Avec PLUS PLAT, le rack est devenu plus raide</td><td>Sens de la position à plat inversé.</td><td>Toucher NON : l'appareil inverse. RÉPÉTER.</td></tr>
@@ -1248,7 +1269,7 @@ h2 .num { white-space: nowrap; }
 <tr><td><a href="#e-w-hall">Capteur Hall présent</a></td><td>1</td><td>non</td><td>oui / non</td><td>Arrêt</td><td class="rk">oui avec HallTapBoard</td></tr>
 <tr><td><a href="#e-w-hall-inv">Inverser le sens de comptage Hall</a></td><td>1</td><td>non</td><td>oui / non</td><td>Arrêt</td><td class="rk">non</td></tr>
 <tr><td><a href="#e-w-hall-st">Pas Hall par course</a></td><td>1</td><td>0 = non étalonné</td><td>0 ou 1000 à 2000000</td><td>Arrêt</td><td class="rk">étalonner</td></tr>
-<tr><td><a href="#e-w-reset">Reset commande synchrone élévation</a></td><td>1+2</td><td>désactivé</td><td>arrêt · J23 · J5 (J5 seulement avec 1 axe)</td><td>Arrêt</td><td class="rk">J23</td></tr>
+<tr><td><a href="#e-w-reset">Reset commande synchrone élévation</a></td><td>1+2</td><td>désactivé</td><td>arrêt · J23</td><td>Arrêt</td><td class="rk">J23</td></tr>
 <tr><td><a href="#e-w-reset-az">Reset commande synchrone azimut</a></td><td>2</td><td>désactivé</td><td>arrêt · J23</td><td>Arrêt</td><td class="rk">–</td></tr>
 <tr><td><a href="#e-w-standort">Lieu : latitude (nord positif) / longitude (est positif)</a></td><td>1+2</td><td>0 / 0 = non saisi</td><td>latitude −90 à 90, longitude −180 à 180 degrés</td><td>immédiatement</td><td class="rk">votre lieu</td></tr>
 <tr><td><a href="#e-w-ausrichtung">Orientation du rack (sud 0, ouest positif)</a></td><td>1</td><td>0°</td><td>−90 à 90 degrés, degrés entiers</td><td>immédiatement</td><td class="rk">mesurer</td></tr>
@@ -1339,6 +1360,9 @@ h2 .num { white-space: nowrap; }
 <div class="table-wrap"><table>
 <thead><tr><th>Édition</th><th>Date</th><th>Modification</th></tr></thead>
 <tbody>
+<tr><td>0.8.2</td><td>11/2026</td><td>Reset commande synchrone élévation : seulement ARRÊT ou J23, le reset via J5 est supprimé. Si 0x72 est rouge à l'étape 3, le composant est défaillant : vérifier la carte.</td></tr>
+<tr><td>0.8.1</td><td>11/2026</td><td>Assistant de réglage : image de la carte équipée avec le bornier marqué précisément, nouvelle Fig. 83d.</td></tr>
+<tr><td>0.8.0</td><td>11/2026</td><td>Assistant de réglage dans l'interface web : toutes les valeurs pas à pas avec image, explication, recommandation et mesure actuelle, enregistrement à la fin (chapitre 8, fig. 83a à 83d) ; renvoi vers lui au chapitre 7.</td></tr>
 <tr><td>0.7.6</td><td>11/2026</td><td>Rapport de contrôle : dans l'interface web AFFICHER en page mise en forme (claire ou sombre) et ENREGISTRER EN PDF, à côté TEXTE ; image de la page FIRMWARE avec 0.7.6.</td></tr>
 <tr><td>0.7.0</td><td>11/2026</td><td>Première édition pour le firmware 0.7.0 : configuration à l'écran, programme de mise en route pour un et deux axes, lieu, orientation, soleil et nuit, toutes les valeurs réglables avec recommandations pour le Samba-Solar-Rack et d'autres racks, interface web, dépannage. Firmware testé seulement sur PC.</td></tr>
 </tbody></table></div>

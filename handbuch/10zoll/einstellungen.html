@@ -691,7 +691,7 @@ h2 .num { white-space: nowrap; }
 <div class="else"><b>Wenn nicht</b><p>Weißt du es nicht, lass die Voreinstellung. Die folgenden Schritte prüfen nach.</p></div>
 </div>
 <div class="split">
-<div class="s1"><h4>Samba-Solar-Rack 2.0-E Plus</h4><p>Endschalter Elevation: <b>nein</b> · Hall-Abgriff: <b>ja</b>, wenn das HallTapBoard eingebaut ist · Gestell: <b>G2</b> · Reset Synchronsteuerung Elevation: <b>J23</b> (Platine ab Entwurf 0.12, Synchronsteuerung BST-KZQ-15A-2).</p></div>
+<div class="s1"><h4>Samba-Solar-Rack 2.0-E Plus</h4><p>Endschalter Elevation: <b>nein</b> · Hall-Abgriff: <b>ja</b>, wenn das HallTapBoard eingebaut ist · Gestell: <b>G2</b> · Reset Synchronsteuerung Elevation: <b>J23</b> (Synchronsteuerung BST-KZQ-15A-2).</p></div>
 <div class="s2"><h4>Anderes Rack</h4><p>Endschalter: <b>ja</b> nur, wenn eigene Endschalter am Ende des Fahrwegs an der Platine angeschlossen sind. Gestell: <b>linear</b>. Reset: <b>aus</b>, außer deine Synchronsteuerung hat einen Reset-Eingang und er ist angeschlossen.</p></div>
 </div>
 </div>
@@ -718,7 +718,7 @@ h2 .num { white-space: nowrap; }
 <tr><td>24 V</td><td>24 V vom Netzteil</td><td>Netzteil der Steuerung aus oder Sicherung</td></tr>
 <tr><td>5 V</td><td>5 V für das Display</td><td>Spannungswandler der Platine liefert nicht</td></tr>
 <tr><td>AKKU</td><td>Ladesperre des Akkus und Versorgung des Sensors</td><td>Ladesperre unplausibel (siehe Handbuch für Aufbau und Bedienung, Kapitel 7)</td></tr>
-<tr><td>0x72</td><td>Baustein der Reset-Kontakte (Klemme J23)</td><td>grau, wenn kein Reset an J23 gewählt ist; rot, wenn er gewählt ist, aber nicht antwortet (Platine vor Entwurf 0.12?)</td></tr>
+<tr><td>0x72</td><td>Baustein der Reset-Kontakte (Klemme J23)</td><td>grau, wenn kein Reset an J23 gewählt ist; rot, wenn er gewählt ist, aber nicht antwortet (Baustein gestört, Platine prüfen)</td></tr>
 </tbody></table></div>
 </div>
 
@@ -807,7 +807,7 @@ h2 .num { white-space: nowrap; }
 <div class="see"><b>Was du siehst</b><p>„Die Synchronsteuerung der Antriebe hat einen Reset-Eingang. Gleich löst das Gerät ihn aus.“ und die Taste RESET AUSLÖSEN.</p></div>
 <div class="do"><b>Was du tust</b><p>RESET AUSLÖSEN, zuschauen. Bei 2 Achsen mit zwei Resets laufen beide nacheinander.</p></div>
 <div class="must"><b>Was passieren muss</b><p>Die Synchronsteuerung fährt die Antriebe ganz ein (beim Rack: flach). „Reset geprüft.“</p></div>
-<div class="else"><b>Wenn nicht</b><p>„Reset nicht möglich (Anschluss oder Baustein prüfen)“: Es hat innerhalb von 20 s nicht begonnen; Klemme J23 bzw. J5 und Wert <a href="#e-w-reset">Reset</a> prüfen. „Reset abgebrochen“: Ursache steht im Statusband; danach WIEDERHOLEN.</p></div>
+<div class="else"><b>Wenn nicht</b><p>„Reset nicht möglich (Anschluss oder Baustein prüfen)“: Es hat innerhalb von 20 s nicht begonnen; Klemme J23 und Wert <a href="#e-w-reset">Reset</a> prüfen. „Reset abgebrochen“: Ursache steht im Statusband; danach WIEDERHOLEN.</p></div>
 </div>
 <div class="note open"><strong>Annahme</strong><p>Die Dauer des Reset-Impulses (5 s) und das Verhalten der Synchronsteuerung danach sind am Rack noch nicht gemessen.</p></div>
 </div>
@@ -1012,6 +1012,7 @@ h2 .num { white-space: nowrap; }
 <tr><td>nur bei stehenden Antrieben</td><td>Die Änderung wird abgelehnt, solange ein Antrieb fährt. Kurz warten oder FLACH PARKEN abwarten, dann noch einmal.</td></tr>
 <tr><td>am Display sofort; aus der Ferne erst nach Bestätigung</td><td>Kommt der Wert aus Browser oder ioBroker, zeigt das Display eine Rückfrage mit altem und neuem Wert. Erst ÜBERNEHMEN macht ihn gültig. Vorschläge überstehen keinen Neustart.</td></tr>
 </tbody></table></div>
+<div class="note info"><strong>Im Browser geht es auch Schritt für Schritt</strong><p>In der Weboberfläche führt der Einstell-Assistent durch alle Werte deiner Anlage, einen nach dem anderen, mit Bild, Erklärung und Empfehlung (<a href="#e-assistent">Kapitel 8</a>).</p></div>
 <p>Nur ein Teil der Werte erscheint bei jeder Anlage: Werte für den Azimut nur bei 2 Achsen; Fahrzeiten, Gestell, Hall-Abgriff, Wunschwinkel, Ausrichtung und Bewölkung nur bei 1 Achse; Werte der Windrichtung nur beim Windmesser mit Richtung. Die Marken zeigen das.</p>
 
 <h3 id="e-w-sicherheit">SICHERHEIT</h3>
@@ -1042,7 +1043,7 @@ h2 .num { white-space: nowrap; }
 <div class="val" id="e-w-hall"><h4>Hall-Abgriff vorhanden <span class="ax ax1">1 Achse</span> <code>elevHall</code></h4><div class="meta"><span>Voreinstellung: <b>nein</b></span><span>Erlaubt: <b>ja / nein</b></span><span>Gilt: <b>nur bei stehenden Antrieben</b></span></div><p>Ja: Das HallTapBoard gibt die Impulse des Antriebs an die Platine (Eingang J22). Dann misst das Gerät die Neigung, statt sie zu schätzen, und erkennt, ob der Antrieb wirklich fährt. Bei zwei Achsen bleibt er aus.</p><div class="rec"><div class="rk"><b>Samba-Solar-Rack</b><b>ja</b>, wenn das HallTapBoard an der Synchronsteuerung eingebaut ist, sonst nein.</div><div class="ot"><b>Anderes Rack</b>Ja nur, wenn ein Antrieb mit Hall-Sensor über ein HallTapBoard an J22 angeschlossen ist.</div></div></div>
 <div class="val" id="e-w-hall-inv"><h4>Hall-Zählrichtung umkehren <span class="ax ax1">1 Achse</span> <code>elevHallInvert</code></h4><div class="meta"><span>Voreinstellung: <b>nein</b></span><span>Erlaubt: <b>ja / nein</b></span><span>Gilt: <b>nur bei stehenden Antrieben</b></span></div><p>Dreht die Zählrichtung um, wenn die Kanäle A und B anders herum angeschlossen sind.</p><div class="rec"><div class="rk"><b>Samba-Solar-Rack</b>nein; nur umstellen, wenn das Einmessen „HALL ZÄHLT RÜCKWÄRTS“ meldet.</div><div class="ot"><b>Anderes Rack</b>Ebenso.</div></div></div>
 <div class="val" id="e-w-hall-st"><h4>Hall-Schritte je Hub <span class="ax ax1">1 Achse</span> <code>elevHallSteps</code></h4><div class="meta"><span>Voreinstellung: <b>0 = nicht eingemessen</b></span><span>Erlaubt: <b>0 oder 1000 bis 2000000</b></span><span>Gilt: <b>nur bei stehenden Antrieben</b></span></div><p>Wie viele Hall-Schritte der Antrieb über den ganzen Weg zählt. Trägt das Einmessen ein (Mittel aus AUF und AB).</p><div class="rec"><div class="rk"><b>Samba-Solar-Rack</b>Einmessen lassen.</div><div class="ot"><b>Anderes Rack</b>Einmessen lassen; von Hand nur, wenn der Wert bekannt ist.</div></div></div>
-<div class="val" id="e-w-reset"><h4>Reset Synchronsteuerung Elevation <span class="ax axb">beide</span> <code>syncResetElevation</code></h4><div class="meta"><span>Voreinstellung: <b>aus</b></span><span>Erlaubt: <b>aus · J23 · J5 (J5 nur bei 1 Achse)</b></span><span>Gilt: <b>nur bei stehenden Antrieben</b></span></div><p>Ob und wo der Reset-Eingang (RST) einer Synchronsteuerung angeschlossen ist. Manche Synchronsteuerungen sperren nach einem Stromausfall während einer Fahrt, bis RST kurz mit COM verbunden wird; dann fahren sie die Antriebe ganz ein.</p><div class="rec"><div class="rk"><b>Samba-Solar-Rack</b><b>J23</b> (Synchronsteuerung BST-KZQ-15A-2, Platine ab Entwurf 0.12).</div><div class="ot"><b>Anderes Rack</b><b>aus</b>, wenn deine Steuerung keinen Reset-Eingang hat oder er nicht angeschlossen ist. J5 nur bei einer Achse, weil dann der Kontakt OST frei ist.</div></div></div>
+<div class="val" id="e-w-reset"><h4>Reset Synchronsteuerung Elevation <span class="ax axb">beide</span> <code>syncResetElevation</code></h4><div class="meta"><span>Voreinstellung: <b>aus</b></span><span>Erlaubt: <b>aus · J23</b></span><span>Gilt: <b>nur bei stehenden Antrieben</b></span></div><p>Ob und wo der Reset-Eingang (RST) einer Synchronsteuerung angeschlossen ist. Manche Synchronsteuerungen sperren nach einem Stromausfall während einer Fahrt, bis RST kurz mit COM verbunden wird; dann fahren sie die Antriebe ganz ein.</p><div class="rec"><div class="rk"><b>Samba-Solar-Rack</b><b>J23</b> (Synchronsteuerung BST-KZQ-15A-2).</div><div class="ot"><b>Anderes Rack</b><b>aus</b>, wenn deine Steuerung keinen Reset-Eingang hat oder er nicht angeschlossen ist.</div></div></div>
 <div class="val" id="e-w-reset-az"><h4>Reset Synchronsteuerung Azimut <span class="ax ax2">2 Achsen</span> <code>syncResetAzimuth</code></h4><div class="meta"><span>Voreinstellung: <b>aus</b></span><span>Erlaubt: <b>aus · J23</b></span><span>Gilt: <b>nur bei stehenden Antrieben</b></span></div><p>Wie oben, für die Drehung (Klemme J23, Pol 3–4).</p><div class="rec"><div class="rk"><b>Samba-Solar-Rack</b>–</div><div class="ot"><b>Anderes Rack</b>Wie oben.</div></div></div>
 <div class="val" id="e-w-standort"><h4>Standort: Breite (Nord positiv) / Länge (Ost positiv) <span class="ax axb">beide</span> <code>siteLatitude, siteLongitude</code></h4><div class="meta"><span>Voreinstellung: <b>0 / 0 = nicht eingegeben</b></span><span>Erlaubt: <b>Breite −90 bis 90, Länge −180 bis 180 Grad</b></span><span>Gilt: <b>sofort</b></span></div><p>Wo das Rack steht. Für Sonnenauf- und -untergang. Am bequemsten über die Karte (Kapitel 6.2).</p><div class="rec"><div class="rk"><b>Samba-Solar-Rack</b>Deinen Ort eingeben.</div><div class="ot"><b>Anderes Rack</b>Deinen Ort eingeben.</div></div></div>
 <div class="val" id="e-w-ausrichtung"><h4>Ausrichtung des Racks (Süd 0, West positiv) <span class="ax ax1">1 Achse</span> <code>rackAzimuth</code></h4><div class="meta"><span>Voreinstellung: <b>0°</b></span><span>Erlaubt: <b>−90 bis 90 Grad, ganze Grad</b></span><span>Gilt: <b>sofort</b></span></div><p>Wohin die Paneele schauen (Kapitel 6.3).</p><div class="rec"><div class="rk"><b>Samba-Solar-Rack</b>Mit dem Kompass am aufgestellten Rack messen.</div><div class="ot"><b>Anderes Rack</b>Ebenso.</div></div></div>
@@ -1083,7 +1084,7 @@ h2 .num { white-space: nowrap; }
 <section id="e-web">
 <h2><span class="num">8</span>Weboberfläche: Einstellen aus der Ferne</h2>
 <p class="lead">Ist das WLAN verbunden, kannst du die Anlage im Browser von Handy oder PC ansehen, bedienen und einstellen. Die Seite sieht aus wie das Display. Das Display bleibt aber das Hauptgerät: Alles, was es aus der Ferne gibt, gibt es auch am Display, und manches gibt es nur dort.</p>
-<div class="note open"><strong>Stand der Erprobung</strong><p>Ansehen und Update über das Netz sind am Testboard ausprobiert (in der Simulation, ohne Platine). Bedienen und Einstellen aus der Ferne sind dort noch nicht ausprobiert; Standortkarte, Sonne und Prüfbericht sind neu in 0.7.0 und nur am PC geprüft.</p></div>
+<div class="note open"><strong>Stand der Erprobung</strong><p>Ansehen und Update über das Netz sind am Testboard ausprobiert (in der Simulation, ohne Platine). Bedienen und Einstellen aus der Ferne sind dort noch nicht ausprobiert; Standortkarte, Sonne und Prüfbericht sind neu in 0.7.0 und nur am PC geprüft; ebenso der Einstell-Assistent.</p></div>
 <h3>Öffnen und anmelden</h3>
 <ol class="steps">
 <li><strong>Adresse öffnen</strong>Im selben WLAN die Adresse aus dem Bildschirm NETZWERK in den Browser tippen, oder <code>http://samba-solar-track.local</code>. <em>Ergebnis:</em> Die Übersicht erscheint; ohne Anmeldung steht oben „NUR ANSICHT“.</li>
@@ -1109,6 +1110,7 @@ h2 .num { white-space: nowrap; }
 <tr><td>EINRICHTUNG</td><td>Firmware aufspielen oder aus dem Internet installieren; Simulation beenden</td><td>mit Token; nicht bei Sturm und nicht, solange ein Antrieb fährt</td></tr>
 <tr><td>WERTE</td><td>alle Werte aus <a href="#e-werte">Kapitel 7</a></td><td>Regelung und Inbetriebnahme sofort bzw. bei Stillstand; Sicherheitswerte, Richtung der Flachstellung und Daten der Windgeschwindigkeit erst nach Bestätigung am Display</td></tr>
 <tr><td>WERTE</td><td>SYNCHRONSTEUERUNG ZURÜCKSETZEN</td><td>mit Rückfrage im Browser</td></tr>
+<tr><td>WERTE</td><td>EINSTELL-ASSISTENT: alle Werte Schritt für Schritt</td><td>gespeichert wird erst am Ende oder beim Verlassen; danach wie oben</td></tr>
 </tbody></table></div>
 <h4>Standort und Ausrichtung im Browser</h4>
 <p>Im Browser gibt es eine Straßenkarte (Leaflet mit Karten von OpenStreetMap) und eine Ortssuche (Nominatim). Die Kartenbilder lädt dein Browser aus dem Internet, nicht das Gerät; ohne Internet gehen die Zahlenfelder trotzdem.</p>
@@ -1121,6 +1123,25 @@ h2 .num { white-space: nowrap; }
 <figure><div class="frame"><img src="../img/web/sonne_eine_achse.png" alt="Weboberfläche mit Sonne, eine Achse" width="2560" height="2800"></div><figcaption><b>Abb. 82</b> – <span class="ax ax1">1 Achse</span> Unter der Übersicht der Abschnitt SONNE mit Tagesbogen.</figcaption></figure>
 <figure><div class="frame"><img src="../img/web/setup_offen.png" alt="Weboberfläche, Setup-Programm offen" width="2560" height="2800"></div><figcaption><b>Abb. 83</b> – Solange das Setup-Programm fehlt: violettes Band „AM DISPLAY FORTSETZEN“.</figcaption></figure>
 </div>
+<h3 id="e-assistent">Der Einstell-Assistent</h3>
+<p>Der Assistent geht alle Werte deiner Anlage einzeln durch, in acht Kapiteln: Antriebe, Neigung auf Befehl, Windmesser, Sturmschutz, Sonnensensor, Standort, Nachführung, Nacht und Wolken. Zu jedem Wert zeigt er ein Bild, den Wert am Gerät, die Voreinstellung, die Grenzen und wann der Wert gilt. Darunter steht, worum es geht, wie du deinen besten Wert findest und was wir empfehlen. Wo es hilft, zeigt er den Messwert von jetzt: Wind, Helligkeit, Abweichung der Sonne oder die vier Eingänge des Sonnensensors. Werte, die deine Anlage nicht hat, lässt er weg.</p>
+<ol class="steps">
+<li><strong>WERTE → ASSISTENT STARTEN</strong><em>Ergebnis:</em> Die Startseite des Assistenten erscheint mit der Liste der Kapitel.</li>
+<li><strong>ALLE WERTE DER REIHE NACH</strong>oder ein Kapitel antippen. Mit WEITER und ZURÜCK gehst du Schritt für Schritt; über die Kapitelliste und die Leiste oben springst du direkt. <em>Ergebnis:</em> Ein Wert mit Bild, Eingabe und Hilfe.</li>
+<li><strong>Wert einstellen</strong>Mit − und +, dem Schieber, durch Eintippen oder durch Antippen einer Auswahl. WERKSWERT stellt die Voreinstellung ein, RÜCKGÄNGIG den Wert, den das Gerät hat. <em>Ergebnis:</em> Der Wert ist gelb als „geändert“ markiert; das Gerät hat ihn noch nicht.</li>
+<li><strong>Zusammenfassung → SPEICHERN</strong><em>Ergebnis:</em> Eine Liste zeigt je Wert, was das Gerät getan hat: übernommen, am Display bestätigen, oder abgelehnt mit Grund. FERTIG schließt den Assistenten.</li>
+</ol>
+<p>Mit BEENDEN hörst du jederzeit auf. Hast du etwas geändert, fragt der Assistent: SPEICHERN UND BEENDEN, VERWERFEN UND BEENDEN oder WEITER BEARBEITEN. Ohne Anmeldung kannst du alles ansehen, aber nicht speichern. Sicherheitswerte, die Richtung der Flachstellung und die Daten der Windgeschwindigkeit bestätigst du nach dem Speichern am Display wie bei jeder Änderung aus der Ferne. Werte „nur bei stehenden Antrieben“ lehnt das Gerät ab, solange ein Antrieb fährt; dann später noch einmal speichern.</p>
+<div class="phones">
+<figure><div class="frame"><img src="../img/web/assistent_start.png" alt="Startseite des Einstell-Assistenten" width="780" height="3000"></div><figcaption><b>Abb. 83a</b> – Startseite: wie der Assistent arbeitet, darunter die Kapitel mit der Zahl der Werte.</figcaption></figure>
+<figure><div class="frame"><img src="../img/web/assistent_wert.png" alt="Ein Wert im Einstell-Assistenten am Handy" width="780" height="3500"></div><figcaption><b>Abb. 83b</b> – Ein Wert am Handy: die Sturmschwelle auf der Beaufort-Skala, Eingabe, Stand am Gerät und Hilfe.</figcaption></figure>
+</div>
+<div class="shots">
+<figure><div class="frame"><img src="../img/web/assistent_breit.png" alt="Einstell-Assistent am PC" width="2560" height="2600"></div><figcaption><b>Abb. 83c</b> – Am PC links die Kapitel, rechts Bild, Eingabe und Hilfe.</figcaption></figure>
+<figure><div class="frame"><img src="../img/web/assistent_sensor.png" alt="Zuordnung des Sonnensensors im Einstell-Assistenten" width="2560" height="2600"></div><figcaption><b>Abb. 83d</b> – Sonnensensor: die vier Seiten, die Helligkeit je Eingang von jetzt und die markierte Klemme auf der Platine.</figcaption></figure>
+</div>
+<div class="note warn"><strong>Bilder sind Prinzipdarstellungen</strong><p>Die Bilder im Assistenten zeigen, worum es geht; sie sind nicht maßstäblich und zeigen nicht genau dein Rack, deinen Antrieb oder deinen Windmesser. Maßgeblich sind die Anleitungen der Hersteller und das Montagehandbuch deines Racks.</p></div>
+
 <h3 id="e-nur-display">Was nur am Display geht, und warum</h3>
 <div class="table-wrap"><table>
 <thead><tr><th>Nur am Display</th><th>Warum</th></tr></thead>
@@ -1152,7 +1173,7 @@ h2 .num { white-space: nowrap; }
 <tr><td>Schritt 3: Feld 0x70 rot</td><td>Platine steckt nicht richtig, Baustein gestört.</td><td>Versorgung aus, Platine auf der Buchsenleiste J8 prüfen. Ohne 0x70 fährt nichts.</td></tr>
 <tr><td>Schritt 3: 24 V oder 5 V rot</td><td>Netzteil der Steuerung aus, Sicherung, Wandler.</td><td>Netzteil und Sicherung prüfen (Verkabelungshandbuch).</td></tr>
 <tr><td>Schritt 3: AKKU rot</td><td>Ladesperre unplausibel.</td><td>Handbuch für Aufbau und Bedienung, Kapitel 7.</td></tr>
-<tr><td>Schritt 3: 0x72 rot</td><td>Reset an J23 gewählt, Baustein antwortet nicht (Platine vor Entwurf 0.12?).</td><td>In Schritt 2 Reset auf „aus“ stellen oder Platine prüfen.</td></tr>
+<tr><td>Schritt 3: 0x72 rot</td><td>Reset an J23 gewählt, Baustein antwortet nicht (Baustein gestört).</td><td>Platine RearCircuitBoard_10 prüfen (Baustein U24 und seine Lötstellen); bis dahin in Schritt 2 Reset auf „aus“ stellen.</td></tr>
 <tr><td>„Das Windrad wurde noch nicht gedreht.“</td><td>Anzeige stieg um weniger als 2 km/h, oder der Windmesser antwortet nicht.</td><td>Kräftiger drehen. Antwortet er nicht: RS485-Leitung (A/B vertauscht?), Versorgung, <a href="#e-w-wind">Adresse und Baudrate</a>.</td></tr>
 <tr><td>Windrichtung zeigt nicht Norden</td><td>Sensor verdreht eingebaut oder falsche Werte.</td><td>Nordmarke des Sensors ausrichten, Werte der Windrichtung prüfen, WIEDERHOLEN.</td></tr>
 <tr><td>Bei FLACHER wurde das Rack steiler</td><td>Richtung der Flachstellung andersherum.</td><td>NEIN tippen: Das Gerät stellt um. WIEDERHOLEN.</td></tr>
@@ -1248,7 +1269,7 @@ h2 .num { white-space: nowrap; }
 <tr><td><a href="#e-w-hall">Hall-Abgriff vorhanden</a></td><td>1</td><td>nein</td><td>ja / nein</td><td>Stillstand</td><td class="rk">ja mit HallTapBoard</td></tr>
 <tr><td><a href="#e-w-hall-inv">Hall-Zählrichtung umkehren</a></td><td>1</td><td>nein</td><td>ja / nein</td><td>Stillstand</td><td class="rk">nein</td></tr>
 <tr><td><a href="#e-w-hall-st">Hall-Schritte je Hub</a></td><td>1</td><td>0 = nicht eingemessen</td><td>0 oder 1000 bis 2000000</td><td>Stillstand</td><td class="rk">einmessen</td></tr>
-<tr><td><a href="#e-w-reset">Reset Synchronsteuerung Elevation</a></td><td>1+2</td><td>aus</td><td>aus · J23 · J5 (J5 nur bei 1 Achse)</td><td>Stillstand</td><td class="rk">J23</td></tr>
+<tr><td><a href="#e-w-reset">Reset Synchronsteuerung Elevation</a></td><td>1+2</td><td>aus</td><td>aus · J23</td><td>Stillstand</td><td class="rk">J23</td></tr>
 <tr><td><a href="#e-w-reset-az">Reset Synchronsteuerung Azimut</a></td><td>2</td><td>aus</td><td>aus · J23</td><td>Stillstand</td><td class="rk">–</td></tr>
 <tr><td><a href="#e-w-standort">Standort: Breite (Nord positiv) / Länge (Ost positiv)</a></td><td>1+2</td><td>0 / 0 = nicht eingegeben</td><td>Breite −90 bis 90, Länge −180 bis 180 Grad</td><td>sofort</td><td class="rk">dein Ort</td></tr>
 <tr><td><a href="#e-w-ausrichtung">Ausrichtung des Racks (Süd 0, West positiv)</a></td><td>1</td><td>0°</td><td>−90 bis 90 Grad, ganze Grad</td><td>sofort</td><td class="rk">messen</td></tr>
@@ -1339,6 +1360,9 @@ h2 .num { white-space: nowrap; }
 <div class="table-wrap"><table>
 <thead><tr><th>Ausgabe</th><th>Datum</th><th>Änderung</th></tr></thead>
 <tbody>
+<tr><td>0.8.2</td><td>11/2026</td><td>Reset Synchronsteuerung Elevation: nur noch AUS oder J23, der Reset über J5 entfällt. Ist 0x72 in Schritt 3 rot, ist der Baustein gestört: Platine prüfen.</td></tr>
+<tr><td>0.8.1</td><td>11/2026</td><td>Einstell-Assistent: Bild der bestückten Platine mit genau markierter Klemme, Abb. 83d neu.</td></tr>
+<tr><td>0.8.0</td><td>11/2026</td><td>Einstell-Assistent in der Weboberfläche: alle Werte Schritt für Schritt mit Bild, Erklärung, Empfehlung und Messwert von jetzt, Speichern am Ende (Kapitel 8, Abb. 83a bis 83d); Hinweis darauf in Kapitel 7.</td></tr>
 <tr><td>0.7.6</td><td>11/2026</td><td>Prüfbericht: in der Weboberfläche ANSEHEN als gestaltetes Blatt (hell oder dunkel) und ALS PDF SPEICHERN, daneben TEXT; Bild der Seite FIRMWARE mit 0.7.6.</td></tr>
 <tr><td>0.7.0</td><td>11/2026</td><td>Erste Ausgabe zur Firmware 0.7.0: Einrichtung am Display, Setup-Programm für eine und zwei Achsen, Standort, Ausrichtung, Sonne und Nacht, alle einstellbaren Werte mit Empfehlungen für das Samba-Solar-Rack und andere Racks, Weboberfläche, Fehlersuche. Firmware nur am PC getestet.</td></tr>
 </tbody></table></div>
